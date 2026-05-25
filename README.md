@@ -1,95 +1,142 @@
 # Hi there, I'm Shravan! 👋
 
-I'm a **Cloud & DevOps Architect** focused on building **scalable, automated, and intelligent platforms** across **Multi-Cloud, Kubernetes, and AI/ML ecosystems**.
-
-Welcome to my GitHub — a space where I explore, build, and experiment at the intersection of **Cloud, DevOps, AI/ML, and intelligent automation**.  
-My work focuses on designing scalable cloud architectures, building automated DevOps platforms, and developing next-generation AI/ML systems and agentic frameworks.
+**DevOps Cloud Solution Architect | Cloud-Native Platform Engineer | AI/ML Infrastructure Specialist**
 
 ---
 
-## 🔍 About Me
-- 👀 **Interests:** DevOps, Cloud, AI/ML, Automation  
-- 🌱 **Currently Exploring:** GenAI + Machine Learning integration with DevOps  
-- 💞️ **Open to Collaborate On:** DevOps, Cloud, AI/ML, Kubernetes, Automation tools  
-- 📫 **Contact Me:** [shravandevopscloud@gmail.com](mailto:shravandevopscloud@gmail.com)  
-- ⚡ **Fun Fact:** I write automation scripts faster than coffee brews :)
+## 🌟 About Me
 
-I am passionate about **innovation**, **research**, and **hands-on engineering**, continuously working on projects that blend:
+I'm a **Cloud & DevOps Architect** specializing in designing **scalable, intelligent, and automated platforms** across **Multi-Cloud environments (AWS, Azure, GCP, OCI)**, **Kubernetes ecosystems**, and **AI/ML agentic frameworks**.
 
-- Cloud-native architecture  
-- Kubernetes ecosystem  
-- Infrastructure-as-Code (IaC)  
-- CI/CD engineering  
-- AI/ML models, LLMs & GenAI  
-- Agentic automation systems  
-- Intelligent operations (AIOps, FinOps automation)  
+My work spans:
+- **🏗️ Cloud Architecture Design** - Multi-cloud strategy, high-availability distributed systems
+- **⚙️ DevOps & SRE** - CI/CD automation, infrastructure-as-code, observability at scale
+- **🤖 AI/ML & Agentic Automation** - LLMs, multi-agent orchestration, intelligent DevOps
+- **🐳 Container & Kubernetes Expertise** - EKS, AKS, GKE, Service Mesh, operators
+- **🔐 Security & Compliance** - Automated security pipelines, policy-as-code, FinOps
 
 ---
 
-## 🚀 Focus Areas
+## 🛠️ Tech Stack & Expertise
 
-### ☁️ Cloud & Platform Engineering
-- AWS, Azure, GCP, OCI  
-- Kubernetes (EKS, AKS, GKE), Service Mesh  
-- Terraform, GitOps, automation frameworks  
-- High-availability, distributed scalable systems  
+### ☁️ **Cloud Platforms**
+![AWS](https://img.shields.io/badge/AWS-FF9900?style=flat-square&logo=amazonaws&logoColor=white)
+![Azure](https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)
+![Google Cloud](https://img.shields.io/badge/GCP-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
+![OCI](https://img.shields.io/badge/OCI-F80000?style=flat-square&logo=oracle&logoColor=white)
 
-### ⚙️ DevOps & SRE
-- CI/CD: Jenkins, GitHub Actions, GitLab CI  
-- Observability: Prometheus, Grafana, OpenTelemetry  
-- Reliability engineering, performance tuning  
-- Automated security & compliance pipelines  
+### 🐳 **Container & Orchestration**
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Helm](https://img.shields.io/badge/Helm-0F1689?style=flat-square&logo=helm&logoColor=white)
+![ArgoCD](https://img.shields.io/badge/ArgoCD-EF7B4D?style=flat-square&logo=argo&logoColor=white)
 
-### 🧠 AI, ML & GenAI
-- LLMs (Large Language Models), Generative AI  
-- Agentic automation (multi-agent orchestration)  
-- AI-driven cloud & DevOps automation  
-- Predictive analytics & anomaly detection  
-- Vector databases & RAG architectures  
+### 🔧 **Infrastructure & Automation**
+![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white)
+![Ansible](https://img.shields.io/badge/Ansible-EE0000?style=flat-square&logo=ansible&logoColor=white)
+![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat-square&logo=jenkins&logoColor=white)
+![GitHub%20Actions](https://img.shields.io/badge/GitHub%20Actions-2088F0?style=flat-square&logo=githubactions&logoColor=white)
 
-### 🔬 Research & Innovation
-- Agentic cloud orchestration  
-- AI-enhanced DevOps tooling  
-- Autonomous remediation & self-healing systems  
-- Developer productivity acceleration with AI  
-- MLOps pipelines & deployment patterns  
+### 🧠 **AI/ML & Agentic Frameworks**
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=chainlink&logoColor=white)
+![CrewAI](https://img.shields.io/badge/CrewAI-00A3E0?style=flat-square&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
 
----
-
-## 🛠️ Featured Projects (More Coming Soon)
-
-### 1. **AI-Driven Cloud Architecture Generator**
-LLM-powered engine that builds cloud architecture diagrams, IaC templates, and deployment workflows.
-
-### 2. **Agentic DevOps Assistant**
-A multi-agent framework that automates CI/CD checks, infra analysis, and architecture recommendations.
-
-### 3. **Kubernetes Auto-Optimizer**
-An AI-powered analyzer suggesting right-sizing, scaling rules, and performance optimizations.
-
-### 4. **AI-Powered FinOps Insights**
-Real-time spend anomaly detection, forecasting, and optimization using ML/LLM intelligence.
+### 📊 **Observability & Monitoring**
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F27830?style=flat-square&logo=grafana&logoColor=white)
+![ELK%20Stack](https://img.shields.io/badge/ELK-005571?style=flat-square&logo=elasticsearch&logoColor=white)
+![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-2C2C3E?style=flat-square&logoColor=white)
 
 ---
 
-## 📂 What You'll Find Here
-- Cloud & Kubernetes automation templates  
-- AI/ML prototypes & research  
-- DevOps best practices & reusable modules  
-- Experimental agentic systems  
-- Observability & SRE tooling  
-- Concept demos & open-source contributions  
+## 🚀 Focus Areas & Expertise
+
+### ☁️ **Cloud & Platform Engineering**
+- **Multi-Cloud Architecture**: AWS (EC2, EKS, Lambda, RDS), Azure (VMs, AKS, App Services), GCP (GKE, Cloud Run), OCI
+- **Kubernetes Mastery**: EKS, AKS, GKE - cluster design, security, auto-scaling, service mesh (Istio, Linkerd)
+- **Infrastructure-as-Code**: Terraform, CloudFormation, Bicep - state management, module design, GitOps
+- **High-Availability & Disaster Recovery**: Multi-region failover, backup strategies, cost optimization
+
+### ⚙️ **DevOps & SRE**
+- **CI/CD Pipelines**: Jenkins, GitHub Actions, GitLab CI - automated testing, deployment strategies, artifact management
+- **Observability Stack**: Prometheus, Grafana, ELK, Jaeger - metrics, logs, traces, alerting
+- **SRE Practices**: Reliability engineering, performance optimization, runbook automation
+- **Security & Compliance**: Container scanning, SAST/DAST, policy-as-code, automated compliance pipelines
+
+### 🤖 **AI/ML & Agentic Automation**
+- **LLM & GenAI**: Building with LLMs for cloud/DevOps automation, prompt engineering, fine-tuning
+- **Multi-Agent Orchestration**: CrewAI, LangChain - autonomous workflows, agent collaboration patterns
+- **AI-Driven DevOps**: Intelligent incident response, predictive analytics, anomaly detection
+- **MLOps Pipelines**: Model training, deployment, monitoring, retraining automation
+- **Vector DBs & RAG**: Building intelligent retrieval-augmented systems for operational intelligence
+
+### 🔬 **Research & Innovation**
+- **Agentic Cloud Orchestration**: Autonomous infrastructure management and self-healing systems
+- **AI-Enhanced Observability**: Intelligent alerting, root-cause analysis, predictive scaling
+- **Developer Experience Acceleration**: AI-powered tooling, code generation, automated documentation
+- **FinOps + MLOps Integration**: Automated cost optimization with ML insights
 
 ---
 
-## 🌐 Connect With Me
+## 📂 Featured Projects
 
-- **GitHub:** _You're already here!_  
-- **Email:** [shravandevopscloud@gmail.com](mailto:shravandevopscloud@gmail.com)
+### 🏗️ [Multi-Cloud Architecture Templates](https://github.com/shravan2705/multi-cloud-terraform) *(Coming Soon)*
+Production-ready Terraform modules for AWS, Azure, GCP, OCI with best practices, monitoring, and auto-scaling.
+
+### 🤖 [Agentic DevOps Framework](https://github.com/shravan2705/agentic-devops) *(Coming Soon)*
+LLM-powered multi-agent system for automated CI/CD analysis, infrastructure recommendations, and incident response.
+
+### ☸️ [Kubernetes Best Practices & Operators](https://github.com/shravan2705/kubernetes-operators) *(Coming Soon)*
+Production-grade Kubernetes configurations, custom operators, security policies, and observability stacks.
+
+### 🧠 [AI-Powered Cloud Cost Optimizer](https://github.com/shravan2705/finops-ai) *(Coming Soon)*
+Real-time spend anomaly detection, ML-driven forecasting, and automated cost optimization across multi-cloud.
+
+### 🔗 [DevOps Automation Toolkit](https://github.com/shravan2705/devops-toolkit) *(Coming Soon)*
+Reusable scripts, workflows, and tools for infrastructure management, deployment pipelines, and observability.
 
 ---
 
-## 💡 Vision
-To build **intelligent, automated, self-evolving engineering systems** by combining:  
-**Cloud + DevOps + AI/ML + Agentic Automation**  
-and share that journey through open-source innovation.
+## 💡 What I'm Currently Building
+
+🔄 **Active Focus Areas:**
+- Autonomous infrastructure management with agentic AI
+- Multi-cloud cost optimization using predictive ML models
+- GenAI-powered documentation and runbook generation
+- Self-healing Kubernetes operators
+- Intelligent DevOps assistant framework
+
+---
+
+## 📊 GitHub Stats
+
+<div align="center">
+
+![GitHub Followers](https://img.shields.io/github/followers/shravan2705?style=social)
+![GitHub Stars](https://img.shields.io/github/stars/shravan2705?style=social)
+
+</div>
+
+---
+
+## 🌐 Connect & Collaborate
+
+- **📧 Email**: [shravandevopscloud@gmail.com](mailto:shravandevopscloud@gmail.com)
+- **💼 Open to Collaborations**: DevOps automation, Cloud architecture design, AI/ML infrastructure, Kubernetes ecosystem
+- **🔗 Topics of Interest**: Cloud-native development, MLOps, AIOps, FinOps, Agentic automation, Infrastructure automation
+
+---
+
+## 🎯 My Mission
+
+To build **intelligent, self-evolving, autonomous engineering systems** by orchestrating:
+
+**Cloud Infrastructure** 🌩️ + **DevOps Automation** ⚙️ + **AI/ML Intelligence** 🧠 + **Agentic Frameworks** 🤖
+
+And share this journey through **open-source innovation** and **community contributions**.
+
+---
+
+**"Infrastructure is code, code is intelligence, intelligence creates autonomy."**
