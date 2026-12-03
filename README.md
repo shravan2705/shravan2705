@@ -1,5 +1,3 @@
-<a href="https://www.youtube.com/@shravantechbytes?sub_confirmation=1"><img src="assets/banner.jpg" alt="Shravan Tech Bytes: AI, ML, AI Agents, Cyber AI, Cloud, DevOps" width="100%"></a>
-
 <div align="center">
 
 # Hi, I'm Shravan 👋
