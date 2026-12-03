@@ -1,142 +1,101 @@
-# Hi there, I'm Shravan! 👋
-
-**DevOps Cloud Solution Architect | Cloud-Native Platform Engineer | AI/ML Infrastructure Specialist**
-
----
-
-## 🌟 About Me
-
-I'm a **Cloud & DevOps Architect** specializing in designing **scalable, intelligent, and automated platforms** across **Multi-Cloud environments (AWS, Azure, GCP, OCI)**, **Kubernetes ecosystems**, and **AI/ML agentic frameworks**.
-
-My work spans:
-- **🏗️ Cloud Architecture Design** - Multi-cloud strategy, high-availability distributed systems
-- **⚙️ DevOps & SRE** - CI/CD automation, infrastructure-as-code, observability at scale
-- **🤖 AI/ML & Agentic Automation** - LLMs, multi-agent orchestration, intelligent DevOps
-- **🐳 Container & Kubernetes Expertise** - EKS, AKS, GKE, Service Mesh, operators
-- **🔐 Security & Compliance** - Automated security pipelines, policy-as-code, FinOps
-
----
-
-## 🛠️ Tech Stack & Expertise
-
-### ☁️ **Cloud Platforms**
-![AWS](https://img.shields.io/badge/AWS-FF9900?style=flat-square&logo=amazonaws&logoColor=white)
-![Azure](https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)
-![Google Cloud](https://img.shields.io/badge/GCP-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
-![OCI](https://img.shields.io/badge/OCI-F80000?style=flat-square&logo=oracle&logoColor=white)
-
-### 🐳 **Container & Orchestration**
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Helm](https://img.shields.io/badge/Helm-0F1689?style=flat-square&logo=helm&logoColor=white)
-![ArgoCD](https://img.shields.io/badge/ArgoCD-EF7B4D?style=flat-square&logo=argo&logoColor=white)
-
-### 🔧 **Infrastructure & Automation**
-![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white)
-![Ansible](https://img.shields.io/badge/Ansible-EE0000?style=flat-square&logo=ansible&logoColor=white)
-![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat-square&logo=jenkins&logoColor=white)
-![GitHub%20Actions](https://img.shields.io/badge/GitHub%20Actions-2088F0?style=flat-square&logo=githubactions&logoColor=white)
-
-### 🧠 **AI/ML & Agentic Frameworks**
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=chainlink&logoColor=white)
-![CrewAI](https://img.shields.io/badge/CrewAI-00A3E0?style=flat-square&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-
-### 📊 **Observability & Monitoring**
-![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
-![Grafana](https://img.shields.io/badge/Grafana-F27830?style=flat-square&logo=grafana&logoColor=white)
-![ELK%20Stack](https://img.shields.io/badge/ELK-005571?style=flat-square&logo=elasticsearch&logoColor=white)
-![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-2C2C3E?style=flat-square&logoColor=white)
-
----
-
-## 🚀 Focus Areas & Expertise
-
-### ☁️ **Cloud & Platform Engineering**
-- **Multi-Cloud Architecture**: AWS (EC2, EKS, Lambda, RDS), Azure (VMs, AKS, App Services), GCP (GKE, Cloud Run), OCI
-- **Kubernetes Mastery**: EKS, AKS, GKE - cluster design, security, auto-scaling, service mesh (Istio, Linkerd)
-- **Infrastructure-as-Code**: Terraform, CloudFormation, Bicep - state management, module design, GitOps
-- **High-Availability & Disaster Recovery**: Multi-region failover, backup strategies, cost optimization
-
-### ⚙️ **DevOps & SRE**
-- **CI/CD Pipelines**: Jenkins, GitHub Actions, GitLab CI - automated testing, deployment strategies, artifact management
-- **Observability Stack**: Prometheus, Grafana, ELK, Jaeger - metrics, logs, traces, alerting
-- **SRE Practices**: Reliability engineering, performance optimization, runbook automation
-- **Security & Compliance**: Container scanning, SAST/DAST, policy-as-code, automated compliance pipelines
-
-### 🤖 **AI/ML & Agentic Automation**
-- **LLM & GenAI**: Building with LLMs for cloud/DevOps automation, prompt engineering, fine-tuning
-- **Multi-Agent Orchestration**: CrewAI, LangChain - autonomous workflows, agent collaboration patterns
-- **AI-Driven DevOps**: Intelligent incident response, predictive analytics, anomaly detection
-- **MLOps Pipelines**: Model training, deployment, monitoring, retraining automation
-- **Vector DBs & RAG**: Building intelligent retrieval-augmented systems for operational intelligence
-
-### 🔬 **Research & Innovation**
-- **Agentic Cloud Orchestration**: Autonomous infrastructure management and self-healing systems
-- **AI-Enhanced Observability**: Intelligent alerting, root-cause analysis, predictive scaling
-- **Developer Experience Acceleration**: AI-powered tooling, code generation, automated documentation
-- **FinOps + MLOps Integration**: Automated cost optimization with ML insights
-
----
-
-## 📂 Featured Projects
-
-### 🏗️ [Multi-Cloud Architecture Templates](https://github.com/shravan2705/multi-cloud-terraform) *(Coming Soon)*
-Production-ready Terraform modules for AWS, Azure, GCP, OCI with best practices, monitoring, and auto-scaling.
-
-### 🤖 [Agentic DevOps Framework](https://github.com/shravan2705/agentic-devops) *(Coming Soon)*
-LLM-powered multi-agent system for automated CI/CD analysis, infrastructure recommendations, and incident response.
-
-### ☸️ [Kubernetes Best Practices & Operators](https://github.com/shravan2705/kubernetes-operators) *(Coming Soon)*
-Production-grade Kubernetes configurations, custom operators, security policies, and observability stacks.
-
-### 🧠 [AI-Powered Cloud Cost Optimizer](https://github.com/shravan2705/finops-ai) *(Coming Soon)*
-Real-time spend anomaly detection, ML-driven forecasting, and automated cost optimization across multi-cloud.
-
-### 🔗 [DevOps Automation Toolkit](https://github.com/shravan2705/devops-toolkit) *(Coming Soon)*
-Reusable scripts, workflows, and tools for infrastructure management, deployment pipelines, and observability.
-
----
-
-## 💡 What I'm Currently Building
-
-🔄 **Active Focus Areas:**
-- Autonomous infrastructure management with agentic AI
-- Multi-cloud cost optimization using predictive ML models
-- GenAI-powered documentation and runbook generation
-- Self-healing Kubernetes operators
-- Intelligent DevOps assistant framework
-
----
-
-## 📊 GitHub Stats
-
 <div align="center">
 
-![GitHub Followers](https://img.shields.io/github/followers/shravan2705?style=social)
-![GitHub Stars](https://img.shields.io/github/stars/shravan2705?style=social)
+# Hi, I'm Shravan 👋
+
+### Cloud & DevOps Architect · Platform Engineer · AI/ML Infrastructure
+
+I build cloud platforms, automate them, and teach AI, agents, Kubernetes and DevOps through hands-on labs on YouTube.
+
+[![YouTube](https://img.shields.io/badge/YouTube-Shravan%20Tech%20Bytes-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@shravantechbytes?sub_confirmation=1)
+[![Email](https://img.shields.io/badge/Email-Contact-0078D4?style=for-the-badge&logo=gmail&logoColor=white)](mailto:shravandevopscloud@gmail.com)
+[![Profile views](https://komarev.com/ghpvc/?username=shravan2705&style=for-the-badge&color=5b8cff&label=Profile+views)](https://github.com/shravan2705)
 
 </div>
 
 ---
 
-## 🌐 Connect & Collaborate
+## 🎬 Shravan Tech Bytes on YouTube
 
-- **📧 Email**: [shravandevopscloud@gmail.com](mailto:shravandevopscloud@gmail.com)
-- **💼 Open to Collaborations**: DevOps automation, Cloud architecture design, AI/ML infrastructure, Kubernetes ecosystem
-- **🔗 Topics of Interest**: Cloud-native development, MLOps, AIOps, FinOps, Agentic automation, Infrastructure automation
+**[youtube.com/@shravantechbytes](https://www.youtube.com/@shravantechbytes?sub_confirmation=1)**: animated explainers plus hands-on labs covering **AI & ML, AI agents, Cyber AI, Cloud and DevOps**. Every topic is tied to how it's built, deployed and run in production.
+
+**Recent episodes**
+
+| | Episode |
+|---|---|
+| 🛠️ | **Build Your First AI Agent**: agent loop, MCP, RAG and guardrails, as a live coding lab |
+| ⚡ | **Why AI Runs on GPUs**: CPUs vs GPUs, CUDA, Tensor Cores and HBM, with a benchmark lab |
+| 📚 | **RAG Explained**: how AI agents use your data |
+| 🔐 | **AI Agent Security**: threats and defenses for agentic systems |
+| 🔌 | **MCP & A2A**: the protocols agents use to connect to tools and each other |
+| ☸️ | **Kubernetes Explained Visually** · **Docker: What a Container Really Is** |
+
+**Coming up:** *AI Engineering with Hands-On Labs*, a 37-episode series in 6 seasons plus a capstone. Every episode comes with a lab you can run on your own laptop.
+
+👉 [**Subscribe**](https://www.youtube.com/@shravantechbytes?sub_confirmation=1) for new videos every week.
 
 ---
 
-## 🎯 My Mission
+## 🚀 Featured Projects
 
-To build **intelligent, self-evolving, autonomous engineering systems** by orchestrating:
-
-**Cloud Infrastructure** 🌩️ + **DevOps Automation** ⚙️ + **AI/ML Intelligence** 🧠 + **Agentic Frameworks** 🤖
-
-And share this journey through **open-source innovation** and **community contributions**.
+| Project | What it does | Stack |
+|---|---|---|
+| 🧟 **[LAZARUS](https://github.com/shravan2705/lazarus)** | Raises dead COBOL as modern JavaScript, then proves it's the same program with differential property-based testing. *Kiroween 2026 entry.* | TypeScript |
+| 🤖 **[Agentic AI Projects](https://github.com/shravan2705/agenti-ai-projects)** | Patterns and reference implementations for building, deploying and scaling autonomous AI agents. | Python |
 
 ---
 
-**"Infrastructure is code, code is intelligence, intelligence creates autonomy."**
+## 🧠 What I Work On
+
+- **☁️ Cloud architecture:** multi-cloud design on AWS, Azure, GCP and OCI; high availability, disaster recovery and cost optimization
+- **⚙️ DevOps & SRE:** CI/CD, infrastructure as code, GitOps, observability and runbook automation
+- **☸️ Kubernetes:** EKS, AKS and GKE cluster design, security, autoscaling, service mesh and operators
+- **🤖 AI engineering:** LLM serving, RAG, MCP, multi-agent orchestration and AI-driven operations
+- **🔐 Security & FinOps:** policy as code, supply-chain scanning and cloud cost governance
+
+---
+
+## 🛠️ Tech Stack
+
+**Cloud**&nbsp;
+![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=FF9900)
+![Azure](https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)
+![GCP](https://img.shields.io/badge/GCP-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
+![OCI](https://img.shields.io/badge/OCI-F80000?style=flat-square&logo=oracle&logoColor=white)
+
+**Containers**&nbsp;
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Helm](https://img.shields.io/badge/Helm-0F1689?style=flat-square&logo=helm&logoColor=white)
+![Argo CD](https://img.shields.io/badge/Argo%20CD-EF7B4D?style=flat-square&logo=argo&logoColor=white)
+
+**IaC & CI/CD**&nbsp;
+![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white)
+![Ansible](https://img.shields.io/badge/Ansible-EE0000?style=flat-square&logo=ansible&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat-square&logo=jenkins&logoColor=white)
+
+**AI / ML**&nbsp;
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-000000?style=flat-square&logo=anthropic&logoColor=white)
+
+**Observability**&nbsp;
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
+![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-425CC7?style=flat-square&logo=opentelemetry&logoColor=white)
+![Elastic](https://img.shields.io/badge/Elastic-005571?style=flat-square&logo=elasticsearch&logoColor=white)
+
+---
+
+## 🤝 Let's Connect
+
+I'm open to collaborating on cloud architecture, DevOps automation, Kubernetes, and AI/agent infrastructure.
+Have an idea for a video? Leave a comment on the channel or [email me](mailto:shravandevopscloud@gmail.com).
+
+<div align="center">
+
+*"Infrastructure is code, code is intelligence, intelligence creates autonomy."*
+
+</div>
