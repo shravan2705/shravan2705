@@ -4,13 +4,51 @@
 
 ### Cloud & DevOps Architect · Platform Engineer · AI/ML Infrastructure
 
-I build cloud platforms, automate them, and teach AI, agents, Kubernetes and DevOps through hands-on labs on YouTube.
+I help teams **run AI and cloud systems that are cheaper, reliable and safe**: AI agents and RAG in production,
+cloud and LLM cost cuts, and Kubernetes platforms. I also teach all of it through hands-on labs on YouTube.
+
+**🟢 Open to freelance and consulting work**: see [Work with me](#-work-with-me)
 
 [![YouTube](https://img.shields.io/badge/YouTube-Shravan%20Tech%20Bytes-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@shravantechbytes?sub_confirmation=1)
 [![Email](https://img.shields.io/badge/Email-Contact-0078D4?style=for-the-badge&logo=gmail&logoColor=white)](mailto:shravandevopscloud@gmail.com)
 [![Profile views](https://komarev.com/ghpvc/?username=shravan2705&style=for-the-badge&color=5b8cff&label=Profile+views)](https://github.com/shravan2705)
 
 </div>
+
+---
+
+## 🧪 Hands-on AI Demo Repos
+
+Small, readable projects that teach one idea each. Every one **runs offline with no API key**
+(add `--live` to use Claude), has tests and CI, and shows real output in its README.
+
+| Repo | What you learn | |
+|---|---|---|
+| 🤖 **[build-ai-agents](https://github.com/shravan2705/build-ai-agents)** | Build an AI agent step by step with no framework: tool use, the agent loop, human approval for risky actions | [![ci](https://github.com/shravan2705/build-ai-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/build-ai-agents/actions/workflows/ci.yml) |
+| 🔌 **[mcp-server-starter](https://github.com/shravan2705/mcp-server-starter)** | An MCP server from scratch in plain Python: tools, resources, prompts and security basics. Works with Claude Desktop and Claude Code | [![ci](https://github.com/shravan2705/mcp-server-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/mcp-server-starter/actions/workflows/ci.yml) |
+| 📚 **[rag-from-scratch](https://github.com/shravan2705/rag-from-scratch)** | RAG over on-call runbooks: chunk, embed, retrieve, answer with citations, and *measure* retrieval quality | [![ci](https://github.com/shravan2705/rag-from-scratch/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/rag-from-scratch/actions/workflows/ci.yml) |
+| 🧠 **[memory-agent](https://github.com/shravan2705/memory-agent)** | Long-term memory for agents with SQLite: recall by relevance, recency and importance, and update facts that change | [![ci](https://github.com/shravan2705/memory-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/memory-agent/actions/workflows/ci.yml) |
+| 🌐 **[ai-network-troubleshooter](https://github.com/shravan2705/ai-network-troubleshooter)** | An AI agent that diagnoses DNS, routing and firewall faults, asks before any change, and verifies the fix | [![ci](https://github.com/shravan2705/ai-network-troubleshooter/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/ai-network-troubleshooter/actions/workflows/ci.yml) |
+
+**More:** [Agentic AI Projects](https://github.com/shravan2705/agentic-projects), patterns and reference implementations for
+building, deploying and scaling AI agents · 🧟 **LAZARUS**, which raises dead COBOL as modern JavaScript and proves it's the
+same program with differential property-based testing (*Kiroween 2026 entry*).
+
+---
+
+## 💼 Work with me
+
+Fixed-price packages with a clear scope and delivery date up front.
+
+| | Service | You get |
+|---|---|---|
+| 💰 | **Cloud + LLM cost audit** | A read-only review of your AWS and OpenAI/Anthropic spend: idle resources, oversized instances, wasted model calls, each with the monthly saving and the fix |
+| 🚀 | **AI agent / RAG to production** | Your prototype deployed on AWS with Docker or EKS, plus tracing, cost controls, CI/CD and a handover doc |
+| 🔐 | **AI agent security review** | Prompt injection, tool permissions, data leaks and approval gates checked, with a ranked list of fixes |
+| 📦 | **VM → container assessment** | Each EC2 VM assessed: containerize, retire, keep or replace with a managed service, plus generated Dockerfiles and the cost before and after |
+
+📩 **[Email me](mailto:shravandevopscloud@gmail.com)** with what you're running and what's bothering you (cost, reliability or security).
+I'll tell you honestly whether I can help.
 
 ---
 
@@ -32,15 +70,6 @@ I build cloud platforms, automate them, and teach AI, agents, Kubernetes and Dev
 **Coming up:** *AI Engineering with Hands-On Labs*, a 37-episode series in 6 seasons plus a capstone. Every episode comes with a lab you can run on your own laptop.
 
 👉 [**Subscribe**](https://www.youtube.com/@shravantechbytes?sub_confirmation=1) for new videos every week.
-
----
-
-## 🚀 Featured Projects
-
-| Project | What it does | Stack |
-|---|---|---|
-| 🧟 **[LAZARUS](https://github.com/shravan2705/lazarus)** | Raises dead COBOL as modern JavaScript, then proves it's the same program with differential property-based testing. *Kiroween 2026 entry.* | TypeScript |
-| 🤖 **[Agentic AI Projects](https://github.com/shravan2705/agenti-ai-projects)** | Patterns and reference implementations for building, deploying and scaling autonomous AI agents. | Python |
 
 ---
 
@@ -91,8 +120,8 @@ I build cloud platforms, automate them, and teach AI, agents, Kubernetes and Dev
 
 ## 🤝 Let's Connect
 
-I'm open to collaborating on cloud architecture, DevOps automation, Kubernetes, and AI/agent infrastructure.
-Have an idea for a video? Leave a comment on the channel or [email me](mailto:shravandevopscloud@gmail.com).
+I'm open to freelance work and collaboration on cloud architecture, DevOps automation, Kubernetes, and AI/agent infrastructure.
+See [Work with me](#-work-with-me) for packages. Have an idea for a video? Leave a comment on the channel or [email me](mailto:shravandevopscloud@gmail.com).
 
 <div align="center">
 
