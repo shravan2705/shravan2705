@@ -2,36 +2,58 @@
 
 # Hi, I'm Shravan 👋
 
-### Cloud & DevOps Architect · Platform Engineer · AI/ML Infrastructure
+### Cloud & DevOps Architect · AI Engineer · Platform Engineer
 
-I help teams **run AI and cloud systems that are cheaper, reliable and safe**: AI agents and RAG in production,
-cloud and LLM cost cuts, and Kubernetes platforms. I also teach all of it through hands-on labs on YouTube.
+**I take AI and cloud systems from prototype to production: reliable, secure and cost-efficient.**
+
+AI agents · RAG · MCP · LLM evals & guardrails · MLOps · Kubernetes · AWS / Azure / GCP
 
 **🟢 Open to freelance and consulting work**: see [Work with me](#-work-with-me)
 
-[![YouTube](https://img.shields.io/badge/YouTube-Shravan%20Tech%20Bytes-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@shravantechbytes?sub_confirmation=1)
-[![Email](https://img.shields.io/badge/Email-Contact-0078D4?style=for-the-badge&logo=gmail&logoColor=white)](mailto:shravandevopscloud@gmail.com)
+[![Email](https://img.shields.io/badge/Email-Hire%20me-0078D4?style=for-the-badge&logo=gmail&logoColor=white)](mailto:shravandevopscloud@gmail.com)
+[![Demo repos](https://img.shields.io/badge/Demo%20repos-8-2ea44f?style=for-the-badge&logo=github&logoColor=white)](#-what-i-build)
 [![Profile views](https://komarev.com/ghpvc/?username=shravan2705&style=for-the-badge&color=5b8cff&label=Profile+views)](https://github.com/shravan2705)
 
 </div>
 
 ---
 
-## 🧪 Hands-on AI Demo Repos
+## ⚡ At a glance
 
-Small, readable projects that teach one idea each. Every one **runs offline with no API key**
-(add `--live` to use Claude), has tests and CI, and shows real output in its README.
+- 🏗️ **Production first:** I design, deploy and run cloud platforms and AI systems on AWS, Azure, GCP and OCI, with Kubernetes, Terraform and CI/CD.
+- 🤖 **AI engineering:** agents, RAG, MCP servers, LLM evaluation, guardrails and MLOps, built so they can be tested, monitored and trusted.
+- 🔐 **Safe and cost-aware:** prompt-injection defenses, PII protection and human approval for risky actions, with cloud and LLM spend kept under control.
+- 🧪 **Proof, not slides:** every repo below runs on your laptop in a minute, has tests and CI, and shows its real output.
 
-| Repo | What you learn | |
+---
+
+## 🧰 What I build
+
+Each repo solves one real problem and explains *how* in its README. They all **run offline with no
+API key and no setup** (add `--live` to use Claude), and each one passes its tests in CI.
+
+### 🤖 AI agents & tools
+
+| Repo | What it does | Result you can check |
 |---|---|---|
-| 🤖 **[build-ai-agents](https://github.com/shravan2705/build-ai-agents)** | Build an AI agent step by step with no framework: tool use, the agent loop, human approval for risky actions | [![ci](https://github.com/shravan2705/build-ai-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/build-ai-agents/actions/workflows/ci.yml) |
-| 🔌 **[mcp-server-starter](https://github.com/shravan2705/mcp-server-starter)** | An MCP server from scratch in plain Python: tools, resources, prompts and security basics. Works with Claude Desktop and Claude Code | [![ci](https://github.com/shravan2705/mcp-server-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/mcp-server-starter/actions/workflows/ci.yml) |
-| 📚 **[rag-from-scratch](https://github.com/shravan2705/rag-from-scratch)** | RAG over on-call runbooks: chunk, embed, retrieve, answer with citations, and *measure* retrieval quality | [![ci](https://github.com/shravan2705/rag-from-scratch/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/rag-from-scratch/actions/workflows/ci.yml) |
-| 🧠 **[memory-agent](https://github.com/shravan2705/memory-agent)** | Long-term memory for agents with SQLite: recall by relevance, recency and importance, and update facts that change | [![ci](https://github.com/shravan2705/memory-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/memory-agent/actions/workflows/ci.yml) |
-| 🌐 **[ai-network-troubleshooter](https://github.com/shravan2705/ai-network-troubleshooter)** | An AI agent that diagnoses DNS, routing and firewall faults, asks before any change, and verifies the fix | [![ci](https://github.com/shravan2705/ai-network-troubleshooter/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/ai-network-troubleshooter/actions/workflows/ci.yml) |
-| 🧪 **[llm-eval-harness](https://github.com/shravan2705/llm-eval-harness)** | Test LLM apps like code: test cases, deterministic graders, LLM-as-judge, and a CI gate that blocks prompt changes that regress | [![ci](https://github.com/shravan2705/llm-eval-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/llm-eval-harness/actions/workflows/ci.yml) |
-| 📈 **[mlops-drift-pipeline](https://github.com/shravan2705/mlops-drift-pipeline)** | The MLOps loop in plain Python: data vs concept drift (PSI), monitoring on real outcomes, automatic retraining, a promotion gate and a model registry | [![ci](https://github.com/shravan2705/mlops-drift-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/mlops-drift-pipeline/actions/workflows/ci.yml) |
-| 🛡️ **[llm-guardrails-gateway](https://github.com/shravan2705/llm-guardrails-gateway)** | A safety layer in front of an LLM: prompt-injection and RAG-document scanning, PII redaction, a prompt-leak canary, rate limits and an audit log | [![ci](https://github.com/shravan2705/llm-guardrails-gateway/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/llm-guardrails-gateway/actions/workflows/ci.yml) |
+| 🛠️ **[build-ai-agents](https://github.com/shravan2705/build-ai-agents)** | Builds an AI agent step by step with no framework: a plain model call, one tool call, the agent loop, and human approval before risky actions | 4 runnable lessons; the agent finds the root cause of a checkout outage from logs and metrics · [![ci](https://github.com/shravan2705/build-ai-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/build-ai-agents/actions/workflows/ci.yml) |
+| 🔌 **[mcp-server-starter](https://github.com/shravan2705/mcp-server-starter)** | An MCP server in plain Python that gives Claude Desktop or Claude Code DevOps tools (port checks, disk usage, log tail, notes), a resource and a prompt | Tested with the official MCP SDK client · [![ci](https://github.com/shravan2705/mcp-server-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/mcp-server-starter/actions/workflows/ci.yml) |
+| 🧠 **[memory-agent](https://github.com/shravan2705/memory-agent)** | Long-term memory for agents on SQLite: remembers facts, recalls them by relevance, recency and importance, and updates facts that change | When a fact changes, it recalls the new one and keeps the old one as history · [![ci](https://github.com/shravan2705/memory-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/memory-agent/actions/workflows/ci.yml) |
+| 🌐 **[ai-network-troubleshooter](https://github.com/shravan2705/ai-network-troubleshooter)** | An AI agent that diagnoses DNS, routing and firewall faults on a simulated network, asks before any change, and verifies the fix | Finds and fixes each injected fault, and makes no change on a healthy network · [![ci](https://github.com/shravan2705/ai-network-troubleshooter/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/ai-network-troubleshooter/actions/workflows/ci.yml) |
+
+### 📚 RAG & LLM quality
+
+| Repo | What it does | Result you can check |
+|---|---|---|
+| 📚 **[rag-from-scratch](https://github.com/shravan2705/rag-from-scratch)** | Retrieval-augmented generation over on-call runbooks: chunk, embed, retrieve, answer with citations, and measure retrieval quality | Right section first 62% of the time, in the top 3 94% of the time, over 18 eval questions · [![ci](https://github.com/shravan2705/rag-from-scratch/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/rag-from-scratch/actions/workflows/ci.yml) |
+| 🧪 **[llm-eval-harness](https://github.com/shravan2705/llm-eval-harness)** | Tests LLM apps like code: test cases, rule-based checks, an LLM judge, and a CI gate that blocks prompt changes that make answers worse | Catches a "better" prompt that leaks a staff discount code (gate fails); the fixed prompt scores 14/14 · [![ci](https://github.com/shravan2705/llm-eval-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/llm-eval-harness/actions/workflows/ci.yml) |
+
+### 🛡️ AI security & MLOps
+
+| Repo | What it does | Result you can check |
+|---|---|---|
+| 🛡️ **[llm-guardrails-gateway](https://github.com/shravan2705/llm-guardrails-gateway)** | A safety layer in front of any LLM: blocks prompt injection (also hidden in base64 or in RAG documents), hides personal data from the model, catches system-prompt leaks, repairs JSON, rate-limits users and keeps an audit log | Stops all 7 attack cases in its red-team suite, and lets both normal questions through · [![ci](https://github.com/shravan2705/llm-guardrails-gateway/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/llm-guardrails-gateway/actions/workflows/ci.yml) |
+| 📈 **[mlops-drift-pipeline](https://github.com/shravan2705/mlops-drift-pipeline)** | The full MLOps loop: tells data drift from concept drift, monitors real outcomes, retrains automatically, promotes a new model only if it beats the old one, and tracks every version | After concept drift, retraining keeps AUC at 0.73–0.75 vs 0.59–0.61 without it · [![ci](https://github.com/shravan2705/mlops-drift-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/mlops-drift-pipeline/actions/workflows/ci.yml) |
 
 **More:** [Agentic AI Projects](https://github.com/shravan2705/agentic-projects), patterns and reference implementations for
 building, deploying and scaling AI agents · 🧟 **LAZARUS**, which raises dead COBOL as modern JavaScript and proves it's the
@@ -52,27 +74,6 @@ Fixed-price packages with a clear scope and delivery date up front.
 
 📩 **[Email me](mailto:shravandevopscloud@gmail.com)** with what you're running and what's bothering you (cost, reliability or security).
 I'll tell you honestly whether I can help.
-
----
-
-## 🎬 Shravan Tech Bytes on YouTube
-
-**[youtube.com/@shravantechbytes](https://www.youtube.com/@shravantechbytes?sub_confirmation=1)**: animated explainers plus hands-on labs covering **AI & ML, AI agents, Cyber AI, Cloud and DevOps**. Every topic is tied to how it's built, deployed and run in production.
-
-**Recent episodes**
-
-| | Episode |
-|---|---|
-| 🛠️ | **Build Your First AI Agent**: agent loop, MCP, RAG and guardrails, as a live coding lab |
-| ⚡ | **Why AI Runs on GPUs**: CPUs vs GPUs, CUDA, Tensor Cores and HBM, with a benchmark lab |
-| 📚 | **RAG Explained**: how AI agents use your data |
-| 🔐 | **AI Agent Security**: threats and defenses for agentic systems |
-| 🔌 | **MCP & A2A**: the protocols agents use to connect to tools and each other |
-| ☸️ | **Kubernetes Explained Visually** · **Docker: What a Container Really Is** |
-
-**Coming up:** *AI Engineering with Hands-On Labs*, a 37-episode series in 6 seasons plus a capstone. Every episode comes with a lab you can run on your own laptop.
-
-👉 [**Subscribe**](https://www.youtube.com/@shravantechbytes?sub_confirmation=1) for new videos every week.
 
 ---
 
@@ -124,9 +125,32 @@ I'll tell you honestly whether I can help.
 ## 🤝 Let's Connect
 
 I'm open to freelance work and collaboration on cloud architecture, DevOps automation, Kubernetes, and AI/agent infrastructure.
-See [Work with me](#-work-with-me) for packages. Have an idea for a video? Leave a comment on the channel or [email me](mailto:shravandevopscloud@gmail.com).
+See [Work with me](#-work-with-me) for packages, or [email me](mailto:shravandevopscloud@gmail.com).
+
+---
+
+## 🎬 I also teach: Shravan Tech Bytes on YouTube
+
+**[youtube.com/@shravantechbytes](https://www.youtube.com/@shravantechbytes?sub_confirmation=1)**: animated explainers plus hands-on labs covering **AI & ML, AI agents, Cyber AI, Cloud and DevOps**. Every topic is tied to how it's built, deployed and run in production.
+
+**Recent episodes**
+
+| | Episode |
+|---|---|
+| 🛠️ | **Build Your First AI Agent**: agent loop, MCP, RAG and guardrails, as a live coding lab |
+| ⚡ | **Why AI Runs on GPUs**: CPUs vs GPUs, CUDA, Tensor Cores and HBM, with a benchmark lab |
+| 📚 | **RAG Explained**: how AI agents use your data |
+| 🔐 | **AI Agent Security**: threats and defenses for agentic systems |
+| 🔌 | **MCP & A2A**: the protocols agents use to connect to tools and each other |
+| ☸️ | **Kubernetes Explained Visually** · **Docker: What a Container Really Is** |
+
+**Coming up:** *AI Engineering with Hands-On Labs*, a 37-episode series in 6 seasons plus a capstone. Every episode comes with a lab you can run on your own laptop.
+
+👉 [**Subscribe**](https://www.youtube.com/@shravantechbytes?sub_confirmation=1) for new videos every week.
 
 <div align="center">
+
+[![YouTube](https://img.shields.io/badge/YouTube-Shravan%20Tech%20Bytes-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@shravantechbytes?sub_confirmation=1)
 
 *"Infrastructure is code, code is intelligence, intelligence creates autonomy."*
 
