@@ -4,13 +4,13 @@
 
 ### Cloud & DevOps Architect · AI Engineer · Platform Engineer
 
-**I take AI and cloud systems from prototype to production: reliable, secure and cost-efficient.**
+**I build and share open-source AI and cloud projects that take ideas from prototype to production: reliable, secure and cost-efficient.**
 
 AI agents · RAG · MCP · LLM evals & guardrails · MLOps · Kubernetes · AWS / Azure / GCP
 
-**🟢 Open to freelance and consulting work**: see [Work with me](#-work-with-me)
+**🌱 Open to collaborating with the community and contributing to open source**: see [Let's collaborate](#-lets-collaborate)
 
-[![Email](https://img.shields.io/badge/Email-Hire%20me-0078D4?style=for-the-badge&logo=gmail&logoColor=white)](mailto:shravandevopscloud@gmail.com)
+[![Email](https://img.shields.io/badge/Email-Say%20hi-0078D4?style=for-the-badge&logo=gmail&logoColor=white)](mailto:shravandevopscloud@gmail.com)
 [![Demo repos](https://img.shields.io/badge/Demo%20repos-8-2ea44f?style=for-the-badge&logo=github&logoColor=white)](#-what-i-build)
 [![Profile views](https://komarev.com/ghpvc/?username=shravan2705&style=for-the-badge&color=5b8cff&label=Profile+views)](https://github.com/shravan2705)
 
@@ -23,7 +23,7 @@ AI agents · RAG · MCP · LLM evals & guardrails · MLOps · Kubernetes · AWS 
 - 🏗️ **Production first:** I design, deploy and run cloud platforms and AI systems on AWS, Azure, GCP and OCI, with Kubernetes, Terraform and CI/CD.
 - 🤖 **AI engineering:** agents, RAG, MCP servers, LLM evaluation, guardrails and MLOps, built so they can be tested, monitored and trusted.
 - 🔐 **Safe and cost-aware:** prompt-injection defenses, PII protection and human approval for risky actions, with cloud and LLM spend kept under control.
-- 🧪 **Proof, not slides:** every repo below runs on your laptop in a minute, has tests and CI, and shows its real output.
+- 🧪 **Learn by running it:** every repo below runs on your laptop in a minute, has tests and CI, and shows its real output.
 
 ---
 
@@ -61,19 +61,14 @@ same program with differential property-based testing (*Kiroween 2026 entry*).
 
 ---
 
-## 💼 Work with me
+## 🌍 Open source & community
 
-Fixed-price packages with a clear scope and delivery date up front.
+Every repo here is **MIT licensed** and written to be read, forked and built on.
 
-| | Service | You get |
-|---|---|---|
-| 💰 | **Cloud + LLM cost audit** | A read-only review of your AWS and OpenAI/Anthropic spend: idle resources, oversized instances, wasted model calls, each with the monthly saving and the fix |
-| 🚀 | **AI agent / RAG to production** | Your prototype deployed on AWS with Docker or EKS, plus tracing, cost controls, CI/CD and a handover doc |
-| 🔐 | **AI agent security review** | Prompt injection, tool permissions, data leaks and approval gates checked, with a ranked list of fixes |
-| 📦 | **VM → container assessment** | Each EC2 VM assessed: containerize, retire, keep or replace with a managed service, plus generated Dockerfiles and the cost before and after |
-
-📩 **[Email me](mailto:shravandevopscloud@gmail.com)** with what you're running and what's bothering you (cost, reliability or security).
-I'll tell you honestly whether I can help.
+- 🧩 **Use them:** start your own agent, MCP server, RAG pipeline, eval suite or MLOps loop from these repos.
+- 🐛 **Improve them:** issues and pull requests are welcome, from typo fixes to new lessons, scenarios and guardrails.
+- 🤝 **Build together:** I'm keen to contribute to open-source projects in **AI agents, MCP, LLM evals and safety, MLOps,
+  Kubernetes and cloud-native tooling**: code, docs, tests and examples.
 
 ---
 
@@ -122,10 +117,11 @@ I'll tell you honestly whether I can help.
 
 ---
 
-## 🤝 Let's Connect
+## 🤝 Let's collaborate
 
-I'm open to freelance work and collaboration on cloud architecture, DevOps automation, Kubernetes, and AI/agent infrastructure.
-See [Work with me](#-work-with-me) for packages, or [email me](mailto:shravandevopscloud@gmail.com).
+Working on an open-source project in AI, MLOps or cloud-native tooling, or want to build something together?
+Open an issue or a PR on any repo here, or [email me](mailto:shravandevopscloud@gmail.com). Have an idea for a video?
+Leave a comment on the channel.
 
 ---
 
