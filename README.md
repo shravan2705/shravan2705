@@ -11,7 +11,7 @@ AI agents · RAG · MCP · LLM evals & guardrails · MLOps · Kubernetes · AWS 
 **🌱 Open to collaborating with the community and contributing to open source**: see [Let's collaborate](#-lets-collaborate)
 
 [![Email](https://img.shields.io/badge/Email-Say%20hi-0078D4?style=for-the-badge&logo=gmail&logoColor=white)](mailto:shravandevopscloud@gmail.com)
-[![Demo repos](https://img.shields.io/badge/Demo%20repos-8-2ea44f?style=for-the-badge&logo=github&logoColor=white)](#-what-i-build)
+[![Demo repos](https://img.shields.io/badge/Demo%20repos-11-2ea44f?style=for-the-badge&logo=github&logoColor=white)](#-what-i-build)
 [![Profile views](https://komarev.com/ghpvc/?username=shravan2705&style=for-the-badge&color=5b8cff&label=Profile+views)](https://github.com/shravan2705)
 
 </div>
@@ -40,6 +40,14 @@ API key and no setup** (add `--live` to use Claude), and each one passes its tes
 | 🔌 **[mcp-server-starter](https://github.com/shravan2705/mcp-server-starter)** | An MCP server in plain Python that gives Claude Desktop or Claude Code DevOps tools (port checks, disk usage, log tail, notes), a resource and a prompt | Tested with the official MCP SDK client · [![ci](https://github.com/shravan2705/mcp-server-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/mcp-server-starter/actions/workflows/ci.yml) |
 | 🧠 **[memory-agent](https://github.com/shravan2705/memory-agent)** | Long-term memory for agents on SQLite: remembers facts, recalls them by relevance, recency and importance, and updates facts that change | When a fact changes, it recalls the new one and keeps the old one as history · [![ci](https://github.com/shravan2705/memory-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/memory-agent/actions/workflows/ci.yml) |
 | 🌐 **[ai-network-troubleshooter](https://github.com/shravan2705/ai-network-troubleshooter)** | An AI agent that diagnoses DNS, routing and firewall faults on a simulated network, asks before any change, and verifies the fix | Finds and fixes each injected fault, and makes no change on a healthy network · [![ci](https://github.com/shravan2705/ai-network-troubleshooter/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/ai-network-troubleshooter/actions/workflows/ci.yml) |
+
+### 🦾 Specialised agents
+
+| Repo | What it does | Result you can check |
+|---|---|---|
+| 🚨 **[multi-agent-incident-team](https://github.com/shravan2705/multi-agent-incident-team)** | A commander agent runs an outage with four specialist agents (metrics, logs, changes, comms), rolls back with human approval, verifies recovery and writes the incident report | Finds the bad deploy past two red herrings; the commander reads ~2,800 characters while specialists read ~84,000 · [![ci](https://github.com/shravan2705/multi-agent-incident-team/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/multi-agent-incident-team/actions/workflows/ci.yml) |
+| 📊 **[sql-analyst-agent](https://github.com/shravan2705/sql-analyst-agent)** | A data analyst agent: explores the schema, writes SQL, fixes its own failed queries, checks that totals add up, and shows its SQL. Read-only by design | 6/6 questions match hand-written gold SQL; delete requests are refused by the database itself · [![ci](https://github.com/shravan2705/sql-analyst-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/sql-analyst-agent/actions/workflows/ci.yml) |
+| 🩹 **[self-healing-code-agent](https://github.com/shravan2705/self-healing-code-agent)** | A coding agent that writes code, runs the tests, reads failures and fixes them, and catches its own regressions. It can't edit the tests | Both tasks go from failing to all tests passing in 3 test runs, with one regression caught on the way · [![ci](https://github.com/shravan2705/self-healing-code-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/self-healing-code-agent/actions/workflows/ci.yml) |
 
 ### 📚 RAG & LLM quality
 
