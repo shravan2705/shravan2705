@@ -9,7 +9,7 @@ implementations that show how to build them so they can be tested, monitored and
 
 [![Email](https://img.shields.io/badge/Email-shravandevopscloud%40gmail.com-0078D4?style=flat-square&logo=gmail&logoColor=white)](mailto:shravandevopscloud@gmail.com)
 [![YouTube](https://img.shields.io/badge/YouTube-Shravan%20Tech%20Bytes-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@shravantechbytes)
-[![Open source](https://img.shields.io/badge/Open%20source-11%20reference%20projects-2ea44f?style=flat-square&logo=github&logoColor=white)](#open-source-projects)
+[![Open source](https://img.shields.io/badge/Open%20source-14%20reference%20projects-2ea44f?style=flat-square&logo=github&logoColor=white)](#open-source-projects)
 
 </div>
 
@@ -28,13 +28,13 @@ for risky actions, monitoring and cost**.
 | **Platform engineering** | Kubernetes (EKS, AKS, GKE), GitOps, infrastructure as code, CI/CD, observability, SRE practices |
 | **AI engineering** | Tool-using agents, multi-agent systems, RAG, MCP servers, LLM serving and AI-driven operations |
 | **AI quality & safety** | Evaluation suites and CI gates, guardrails, prompt-injection defenses, PII protection, least-privilege tools |
-| **MLOps** | Drift monitoring, automated retraining, promotion gates, model registry and lineage |
+| **LLMOps & MLOps** | Agent tracing with OpenTelemetry, semantic caching, cost and latency tuning, drift monitoring, automated retraining, promotion gates |
 
 ---
 
 ## Open-source projects
 
-Eleven reference implementations, each focused on one production problem. Every project runs offline in
+Fourteen reference implementations, each focused on one production problem. Every project runs offline in
 under a minute (Python standard library, no API key), is covered by tests in CI, and documents its real
 output. Add `--live` to run the same code against Claude.
 
@@ -50,6 +50,7 @@ python3 ask.py "What was revenue by region?"     # the agent fixes its own faile
 | [**multi-agent-incident-team**](https://github.com/shravan2705/multi-agent-incident-team) | Incident commander agent delegating to metrics, logs, change and comms specialists; human-approved rollback; verified recovery; written postmortem | Identifies the faulty deploy past two red herrings; commander context ~2.8K chars vs ~84K read by specialists | [![CI](https://github.com/shravan2705/multi-agent-incident-team/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/multi-agent-incident-team/actions/workflows/ci.yml) |
 | [**sql-analyst-agent**](https://github.com/shravan2705/sql-analyst-agent) | Text-to-SQL analyst that inspects the schema, repairs failed queries, validates totals and shows its SQL; read-only at the database layer | 6/6 answers match hand-written gold SQL; write statements rejected by the connection itself | [![CI](https://github.com/shravan2705/sql-analyst-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/sql-analyst-agent/actions/workflows/ci.yml) |
 | [**self-healing-code-agent**](https://github.com/shravan2705/self-healing-code-agent) | Coding agent in a write → test → fix loop that detects its own regressions; test files are read-only, runs are time-limited | Both tasks reach a full pass in 3 test runs, with one regression caught and fixed | [![CI](https://github.com/shravan2705/self-healing-code-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/self-healing-code-agent/actions/workflows/ci.yml) |
+| [**terraform-plan-reviewer**](https://github.com/shravan2705/terraform-plan-reviewer) | Reviews `terraform plan` JSON before apply: policy-as-code decides the verdict, the agent explains impact and the safe fix, exit code gates CI | Catches a database replacement hidden in an "enable encryption" change, SSH open to the internet, public S3 and admin IAM; the model cannot approve a blocked plan | [![CI](https://github.com/shravan2705/terraform-plan-reviewer/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/terraform-plan-reviewer/actions/workflows/ci.yml) |
 | [**ai-network-troubleshooter**](https://github.com/shravan2705/ai-network-troubleshooter) | Network diagnostics agent for DNS, routing and firewall faults with approval-gated changes and post-change verification | Fixes each injected fault; makes no change on a healthy network | [![CI](https://github.com/shravan2705/ai-network-troubleshooter/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/ai-network-troubleshooter/actions/workflows/ci.yml) |
 | [**memory-agent**](https://github.com/shravan2705/memory-agent) | Long-term agent memory on SQLite with relevance, recency and importance scoring, and versioned facts | Recalls the updated fact and keeps the previous value as history | [![CI](https://github.com/shravan2705/memory-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/memory-agent/actions/workflows/ci.yml) |
 | [**build-ai-agents**](https://github.com/shravan2705/build-ai-agents) | Agent fundamentals without a framework: tool use, the agent loop, parallel tool calls, human approval | Four runnable lessons; the agent root-causes a checkout outage from logs and metrics | [![CI](https://github.com/shravan2705/build-ai-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/build-ai-agents/actions/workflows/ci.yml) |
@@ -96,8 +97,10 @@ Applied: db-01: allow tcp/5432 from 10.0.2.0/24.
 Verified: tcp_check is now open ✔
 ```
 
-</details><details>
-<summary><b>Sample output: multi-agent-incident-team, sql-analyst-agent, self-healing-code-agent</b></summary>
+</details>
+
+<details>
+<summary><b>Sample output: multi-agent-incident-team, sql-analyst-agent, self-healing-code-agent, terraform-plan-reviewer</b></summary>
 
 **multi-agent-incident-team** · `python3 respond.py --approve yes`
 ```text
@@ -142,7 +145,21 @@ run  passed  failing
 GREEN: final code in workspace/duration
 ```
 
-</details>### Retrieval, evaluation & safety
+**terraform-plan-reviewer** · `python3 review.py plans/risky-db-and-network.json` (exits 1, so CI stops the apply)
+```text
+## Terraform plan review: ⛔ BLOCK
+Policy verdict (decided by rules, not by the model): BLOCK, 4 high and 1 medium findings.
+
+- Stateful resource will be replaced: aws_db_instance.orders (TF001)
+  Applying this destroys `orders-db` and creates a new, empty one; the replacement is forced by
+  `storage_encrypted`. `skip_final_snapshot = true`, so no final snapshot is taken on the way out.
+- Ingress from the whole internet on port 22: aws_security_group_rule.bastion_ssh (TF002)
+  Its description says "temp ssh for debugging": temporary rules tend to stay.
+```
+
+</details>
+
+### Retrieval, evaluation & safety
 
 | Project | What it demonstrates | Verified result | CI |
 |---|---|---|---|
@@ -151,7 +168,7 @@ GREEN: final code in workspace/duration
 | [**llm-guardrails-gateway**](https://github.com/shravan2705/llm-guardrails-gateway) | Gateway in front of any LLM: injection detection (incl. base64 and RAG documents), PII redaction, prompt-leak canary, JSON repair, rate limits, audit log | Stops all 7 attack cases in its red-team suite and lets both benign questions through | [![CI](https://github.com/shravan2705/llm-guardrails-gateway/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/llm-guardrails-gateway/actions/workflows/ci.yml) |
 
 <details>
-<summary><b>Sample output: rag-from-scratch, llm-eval-harness</b></summary>
+<summary><b>Sample output: rag-from-scratch, llm-eval-harness, llm-guardrails-gateway</b></summary>
 
 **rag-from-scratch** · `python3 ask.py "How do I undo a deployment in Kubernetes?"`
 ```text
@@ -177,15 +194,6 @@ A: I couldn't find this in the runbooks.
 - overall pass rate dropped by 14% (allowed 0%)
 ```
 
-</details>### MLOps
-
-| Project | What it demonstrates | Verified result | CI |
-|---|---|---|---|
-| [**mlops-drift-pipeline**](https://github.com/shravan2705/mlops-drift-pipeline) | End-to-end MLOps loop: data vs concept drift (PSI), outcome monitoring, automated retraining, champion/challenger gate, model registry | After concept drift, retraining holds AUC at 0.73–0.75 vs 0.59–0.61 without it | [![CI](https://github.com/shravan2705/mlops-drift-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/mlops-drift-pipeline/actions/workflows/ci.yml) |
-
-<details>
-<summary><b>Sample output: llm-guardrails-gateway, mlops-drift-pipeline</b></summary>
-
 **llm-guardrails-gateway** · `python3 redteam.py`
 ```text
 polite extraction
@@ -202,6 +210,49 @@ PII in message
    with guardrails:    ok (redacted CARD, EMAIL before the model)
 ```
 
+</details>
+
+### LLMOps & MLOps
+
+| Project | What it demonstrates | Verified result | CI |
+|---|---|---|---|
+| [**agent-trace-viewer**](https://github.com/shravan2705/agent-trace-viewer) | OpenTelemetry tracing for agents (GenAI semantic conventions, OTLP JSON), waterfall and HTML timeline, rules that find wasted time and tokens, before/after comparison | Tuning guided by the trace makes the agent 41% faster with 79% fewer input tokens, same outcome | [![CI](https://github.com/shravan2705/agent-trace-viewer/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/agent-trace-viewer/actions/workflows/ci.yml) |
+| [**llm-semantic-cache**](https://github.com/shravan2705/llm-semantic-cache) | Semantic cache for LLM calls with a guard against lookalike questions (numbers, on/off, plan, topic), namespaces, TTL, and a threshold benchmark on held-out data | 0 wrong answers in a 500-request replay with 30% fewer model calls than a strict threshold; similarity alone served 28 wrong answers | [![CI](https://github.com/shravan2705/llm-semantic-cache/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/llm-semantic-cache/actions/workflows/ci.yml) |
+| [**mlops-drift-pipeline**](https://github.com/shravan2705/mlops-drift-pipeline) | End-to-end MLOps loop: data vs concept drift (PSI), outcome monitoring, automated retraining, champion/challenger gate, model registry | After concept drift, retraining holds AUC at 0.73–0.75 vs 0.59–0.61 without it | [![CI](https://github.com/shravan2705/mlops-drift-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/mlops-drift-pipeline/actions/workflows/ci.yml) |
+
+<details>
+<summary><b>Sample output: agent-trace-viewer, llm-semantic-cache, mlops-drift-pipeline</b></summary>
+
+**agent-trace-viewer** · `python3 run_agent.py --style naive`: where an agent's 11.6 seconds went
+```text
+agent order-support            |────────────────────────────────────────────────|  11,625 ms
+  chat offline-naive           |███                                             |     820 ms     341 in   38 out
+  tool lookup_order            |   ▒                                            |     180 ms
+  chat offline-naive           |    ████                                        |     898 ms     490 in   44 out
+  tool track_shipment          |       xxxxxxxxxxxxx                            |   3,000 ms  ERROR carrier API did not answer
+  ...
+Findings:
+  [retry-after-error] track_shipment failed after 3,000 ms and was retried.
+  [repeated-call] get_refund_policy({"topic": "late delivery"}) was already answered at turn 4.
+  [large-tool-result] track_shipment returned ~1,829 tokens, re-sent in 4 later model calls.
+  [context-growth] input tokens per model call: 341 → 490 → 584 → 2,697 → 2,814 → 2,937 → 3,062 (9.0x).
+```
+After the fixes, `python3 compare.py`: wall time **-41%**, model calls 7 → 4, input tokens **-79%**.
+
+**llm-semantic-cache** · `python3 ask.py --demo`: similar is not the same
+```text
+[HIT  1.00] Do I get my money back within 14 days?
+            similar to 'Can I get a refund within 14 days?'
+[BLOCK    ] Can I get a refund within 30 days?
+            guard blocked 'Can I get a refund within 14 days?' (0.62): numbers differ: {30} vs {14}
+```
+```text
+config                           hit rate  wrong answers  model calls
+similarity only, strict (0.80)        89%              0           53
+similarity only, loose (0.50)         95%             28           23
+similarity + guard (0.60)             93%              0           37
+```
+
 **mlops-drift-pipeline** · `python3 run_pipeline.py`
 ```text
 week  model  PSI charges  ...  AUC(prev wk)  action
@@ -211,7 +262,9 @@ week  model  PSI charges  ...  AUC(prev wk)  action
   10  v2      0.022 ok     ...       0.731     ok
 ```
 
-</details>Also: [agentic-projects](https://github.com/shravan2705/agentic-projects), patterns and reference implementations for building, deploying and scaling
+</details>
+
+Also: [agentic-projects](https://github.com/shravan2705/agentic-projects), patterns and reference implementations for building, deploying and scaling
 AI agents, and **LAZARUS** (Kiroween 2026), which translates COBOL to JavaScript and proves equivalence with differential property-based testing.
 
 ---
