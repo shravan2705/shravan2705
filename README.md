@@ -1,60 +1,109 @@
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/hero-narrow.svg">
+  <img src="assets/hero.svg" width="100%" alt="Shravan, Cloud DevSecOps and AI Architect, researching agentic AI security. Animation: requests from user prompts, web pages, retrieved documents and tool output pass an input gate to reach an AI agent, then a policy and approval gate to reach Kubernetes, databases, cloud infrastructure and networks. Hostile requests are stopped at the gates.">
+</picture>
+
 <div align="center">
 
-# Shravan
-
-**Cloud & DevOps Architect · AI Engineer · Platform Engineer**
-
-I design and run production cloud platforms and AI systems, and publish open-source reference
-implementations that show how to build them so they can be tested, monitored and trusted.
-
-[![Email](https://img.shields.io/badge/Email-shravandevopscloud%40gmail.com-0078D4?style=flat-square&logo=gmail&logoColor=white)](mailto:shravandevopscloud@gmail.com)
-[![YouTube](https://img.shields.io/badge/YouTube-Shravan%20Tech%20Bytes-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@shravantechbytes)
-[![Open source](https://img.shields.io/badge/Open%20source-14%20reference%20projects-2ea44f?style=flat-square&logo=github&logoColor=white)](#open-source-projects)
+[![Email](https://img.shields.io/badge/Email-0C4A5C?style=flat-square&logo=gmail&logoColor=white)](mailto:shravandevopscloud@gmail.com)
+[![YouTube](https://img.shields.io/badge/YouTube-Shravan%20Tech%20Bytes-0C4A5C?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@shravantechbytes)
+[![Projects](https://img.shields.io/badge/Open%20source-14%20reference%20projects-0C4A5C?style=flat-square&logo=github&logoColor=white)](#projects)
 
 </div>
 
----
+I design cloud platforms, build security into how they ship, and architect the AI systems that run on them.
+My research is in **agentic AI security**: what has to be true around an agent before it can safely touch
+production. I publish the experiments as small open-source projects you can run and check.
 
-## About
-
-I work where cloud infrastructure meets AI: multi-cloud architecture, Kubernetes platforms, CI/CD and
-observability, and now the agents, retrieval pipelines and ML systems that run on top of them. My focus
-is the part that decides whether AI works in production: **evaluation, safety controls, human approval
-for risky actions, monitoring and cost**.
-
-| Area | Focus |
+| Area | What I work on |
 |---|---|
-| **Cloud architecture** | Multi-cloud design on AWS, Azure, GCP and OCI; high availability, disaster recovery, cost optimization |
-| **Platform engineering** | Kubernetes (EKS, AKS, GKE), GitOps, infrastructure as code, CI/CD, observability, SRE practices |
-| **AI engineering** | Tool-using agents, multi-agent systems, RAG, MCP servers, LLM serving and AI-driven operations |
-| **AI quality & safety** | Evaluation suites and CI gates, guardrails, prompt-injection defenses, PII protection, least-privilege tools |
-| **LLMOps & MLOps** | Agent tracing with OpenTelemetry, semantic caching, cost and latency tuning, drift monitoring, automated retraining, promotion gates |
+| **Cloud architecture** | AWS, Azure, GCP and OCI; high availability, disaster recovery, cost |
+| **DevSecOps** | Kubernetes platforms, GitOps, infrastructure as code, policy as code, security gates in CI/CD |
+| **AI architecture** | Tool-using and multi-agent systems, RAG, MCP servers, LLM serving |
+| **Agentic AI security** | Guardrails, least-privilege tools, human approval, red-team tests, audit trails |
+| **LLMOps and MLOps** | Evaluation gates, agent tracing, drift monitoring, safe model promotion |
 
----
+## Research: agentic AI security
 
-## Open-source projects
+**The question:** how do you give an AI agent real access without having to trust it?
 
-Fourteen reference implementations, each focused on one production problem. Every project runs offline in
-under a minute (Python standard library, no API key), is covered by tests in CI, and documents its real
-output. Add `--live` to run the same code against Claude.
+**The working answer:** assume the model can be fooled, and put the controls where it can't argue with them.
+A database connection that refuses writes holds even when the prompt doesn't.
+
+### Control 1: check what goes in and what comes out
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/llm-guardrails-gateway-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="assets/llm-guardrails-gateway-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/llm-guardrails-gateway-dark.svg">
+  <img src="assets/llm-guardrails-gateway-light.svg" width="100%" alt="A user message and retrieved documents pass input checks (injection, PII, limits), then reach the model. The reply passes output checks (canary, secrets, schema) before the user sees it. Attacks are blocked at the input checks.">
+</picture>
+
+In the [**llm-guardrails-gateway**](https://github.com/shravan2705/llm-guardrails-gateway) red-team run, all 7 risky cases are handled and both harmless questions
+still get through. One attack slips past the input scan and is caught on the way out, which is why there are two gates.
+
+### Control 2: let rules decide, and let the model explain
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/terraform-plan-reviewer-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="assets/terraform-plan-reviewer-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/terraform-plan-reviewer-dark.svg">
+  <img src="assets/terraform-plan-reviewer-light.svg" width="100%" alt="A plan JSON file goes to the reviewer agent, which calls read-only tools. Policy rules, not the model, set the verdict. Approved plans continue to a pull request comment and apply; high-severity findings block the pipeline.">
+</picture>
+
+In [**terraform-plan-reviewer**](https://github.com/shravan2705/terraform-plan-reviewer), a model that replies "LGTM, APPROVE" to a dangerous plan still gets a **BLOCK**.
+There is a test for exactly that.
+
+### Where the work stands
+
+Mapped to the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/).
+"Shown" means a working control with tests in the linked project, not that the risk is solved.
+
+| Risk | Control I've tried | Project | Status |
+|---|---|---|---|
+| **ASI01** Agent Goal Hijack | Scan messages and retrieved documents, quarantine poisoned ones, catch leaks with a canary | [llm-guardrails-gateway](https://github.com/shravan2705/llm-guardrails-gateway) | Shown |
+| **ASI02** Tool Misuse and Exploitation | Narrow, validated tools; refusal enforced below the model; human approval for changes | [sql-analyst-agent](https://github.com/shravan2705/sql-analyst-agent), [ai-network-troubleshooter](https://github.com/shravan2705/ai-network-troubleshooter) | Shown |
+| **ASI03** Identity and Privilege Abuse | Separate tools per agent, read-only connections | [multi-agent-incident-team](https://github.com/shravan2705/multi-agent-incident-team), [sql-analyst-agent](https://github.com/shravan2705/sql-analyst-agent) | Partly: no per-agent credentials yet |
+| **ASI04** Agentic Supply Chain Vulnerabilities | None beyond keeping dependencies near zero | [mcp-server-starter](https://github.com/shravan2705/mcp-server-starter) | Open |
+| **ASI05** Unexpected Code Execution | Confined writes, time limits, no inherited secrets | [self-healing-code-agent](https://github.com/shravan2705/self-healing-code-agent) | Partly: not a sandbox |
+| **ASI06** Memory and Context Poisoning | Quarantined documents, facts with history | [llm-guardrails-gateway](https://github.com/shravan2705/llm-guardrails-gateway), [memory-agent](https://github.com/shravan2705/memory-agent) | Partly: planted facts are not verified |
+| **ASI07** Insecure Inter-Agent Communication | Short findings between agents instead of raw data | [multi-agent-incident-team](https://github.com/shravan2705/multi-agent-incident-team) | Open: messages are not authenticated |
+| **ASI08** Cascading Failures | Step limits, budgets, escalation instead of blind retries | [multi-agent-incident-team](https://github.com/shravan2705/multi-agent-incident-team), [build-ai-agents](https://github.com/shravan2705/build-ai-agents) | Partly: single incidents only |
+| **ASI09** Human-Agent Trust Exploitation | Rules set the verdict; the model can only explain it | [terraform-plan-reviewer](https://github.com/shravan2705/terraform-plan-reviewer) | Shown |
+| **ASI10** Rogue Agents | Record every model and tool call for review | [agent-trace-viewer](https://github.com/shravan2705/agent-trace-viewer) | Partly: detection is after the fact |
+
+**Next questions:** how agents should prove their identity to each other, how to verify an MCP server before
+trusting it, and how to spot a planted memory. If you work on any of these, I'd like to compare notes.
+
+## Projects
+
+Fourteen reference projects, one production problem each. They run offline with no API key, have tests in CI,
+and every README has an animated diagram and real output. Add `--live` to run them with Claude.
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/lifecycle-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="assets/lifecycle-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/lifecycle-dark.svg">
+  <img src="assets/lifecycle-light.svg" width="100%" alt="Fourteen projects across a DevSecOps lifecycle for AI agents. Build: build-ai-agents, mcp-server-starter, memory-agent. Test: llm-eval-harness, rag-from-scratch, self-healing-code-agent. Secure: llm-guardrails-gateway, terraform-plan-reviewer. Operate: multi-agent-incident-team, ai-network-troubleshooter, sql-analyst-agent. Observe: agent-trace-viewer, mlops-drift-pipeline, llm-semantic-cache.">
+</picture>
 
 ```bash
-git clone https://github.com/shravan2705/sql-analyst-agent && cd sql-analyst-agent
-python3 ask.py "What was revenue by region?"     # the agent fixes its own failed SQL and checks the totals
+git clone https://github.com/shravan2705/llm-guardrails-gateway && cd llm-guardrails-gateway
+python3 redteam.py     # the same attacks, with and without the gateway
 ```
 
 ### Agentic systems
 
-| Project | What it demonstrates | Verified result | CI |
-|---|---|---|---|
-| [**multi-agent-incident-team**](https://github.com/shravan2705/multi-agent-incident-team) | Incident commander agent delegating to metrics, logs, change and comms specialists; human-approved rollback; verified recovery; written postmortem | Identifies the faulty deploy past two red herrings; commander context ~2.8K chars vs ~84K read by specialists | [![CI](https://github.com/shravan2705/multi-agent-incident-team/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/multi-agent-incident-team/actions/workflows/ci.yml) |
-| [**sql-analyst-agent**](https://github.com/shravan2705/sql-analyst-agent) | Text-to-SQL analyst that inspects the schema, repairs failed queries, validates totals and shows its SQL; read-only at the database layer | 6/6 answers match hand-written gold SQL; write statements rejected by the connection itself | [![CI](https://github.com/shravan2705/sql-analyst-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/sql-analyst-agent/actions/workflows/ci.yml) |
-| [**self-healing-code-agent**](https://github.com/shravan2705/self-healing-code-agent) | Coding agent in a write → test → fix loop that detects its own regressions; test files are read-only, runs are time-limited | Both tasks reach a full pass in 3 test runs, with one regression caught and fixed | [![CI](https://github.com/shravan2705/self-healing-code-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/self-healing-code-agent/actions/workflows/ci.yml) |
-| [**terraform-plan-reviewer**](https://github.com/shravan2705/terraform-plan-reviewer) | Reviews `terraform plan` JSON before apply: policy-as-code decides the verdict, the agent explains impact and the safe fix, exit code gates CI | Catches a database replacement hidden in an "enable encryption" change, SSH open to the internet, public S3 and admin IAM; the model cannot approve a blocked plan | [![CI](https://github.com/shravan2705/terraform-plan-reviewer/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/terraform-plan-reviewer/actions/workflows/ci.yml) |
-| [**ai-network-troubleshooter**](https://github.com/shravan2705/ai-network-troubleshooter) | Network diagnostics agent for DNS, routing and firewall faults with approval-gated changes and post-change verification | Fixes each injected fault; makes no change on a healthy network | [![CI](https://github.com/shravan2705/ai-network-troubleshooter/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/ai-network-troubleshooter/actions/workflows/ci.yml) |
-| [**memory-agent**](https://github.com/shravan2705/memory-agent) | Long-term agent memory on SQLite with relevance, recency and importance scoring, and versioned facts | Recalls the updated fact and keeps the previous value as history | [![CI](https://github.com/shravan2705/memory-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/memory-agent/actions/workflows/ci.yml) |
-| [**build-ai-agents**](https://github.com/shravan2705/build-ai-agents) | Agent fundamentals without a framework: tool use, the agent loop, parallel tool calls, human approval | Four runnable lessons; the agent root-causes a checkout outage from logs and metrics | [![CI](https://github.com/shravan2705/build-ai-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/build-ai-agents/actions/workflows/ci.yml) |
-| [**mcp-server-starter**](https://github.com/shravan2705/mcp-server-starter) | Model Context Protocol server in plain Python exposing DevOps tools, a resource and a prompt, with path-traversal protection | Verified against the official MCP SDK client | [![CI](https://github.com/shravan2705/mcp-server-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/mcp-server-starter/actions/workflows/ci.yml) |
+| Project | What it shows, and the result |
+|---|---|
+| [**multi-agent-incident-team**](https://github.com/shravan2705/multi-agent-incident-team)<br>[![CI](https://github.com/shravan2705/multi-agent-incident-team/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/multi-agent-incident-team/actions/workflows/ci.yml) | Incident commander agent delegating to metrics, logs, change and comms specialists; human-approved rollback; verified recovery; written postmortem.<br>**Result:** Identifies the faulty deploy past two red herrings; commander context ~2.9K chars vs ~84K read by specialists. |
+| [**sql-analyst-agent**](https://github.com/shravan2705/sql-analyst-agent)<br>[![CI](https://github.com/shravan2705/sql-analyst-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/sql-analyst-agent/actions/workflows/ci.yml) | Text-to-SQL analyst that inspects the schema, repairs failed queries, validates totals and shows its SQL; read-only at the database layer.<br>**Result:** 6/6 answers match hand-written gold SQL; write statements rejected by the connection itself. |
+| [**self-healing-code-agent**](https://github.com/shravan2705/self-healing-code-agent)<br>[![CI](https://github.com/shravan2705/self-healing-code-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/self-healing-code-agent/actions/workflows/ci.yml) | Coding agent in a write → test → fix loop that detects its own regressions; test files are read-only, runs are time-limited.<br>**Result:** Both tasks reach a full pass in 3 test runs, with one regression caught and fixed. |
+| [**terraform-plan-reviewer**](https://github.com/shravan2705/terraform-plan-reviewer)<br>[![CI](https://github.com/shravan2705/terraform-plan-reviewer/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/terraform-plan-reviewer/actions/workflows/ci.yml) | Reviews `terraform plan` JSON before apply: policy-as-code decides the verdict, the agent explains impact and the safe fix, exit code gates CI.<br>**Result:** Catches a database replacement hidden in an "enable encryption" change, SSH open to the internet, public S3 and admin IAM; the model cannot approve a blocked plan. |
+| [**ai-network-troubleshooter**](https://github.com/shravan2705/ai-network-troubleshooter)<br>[![CI](https://github.com/shravan2705/ai-network-troubleshooter/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/ai-network-troubleshooter/actions/workflows/ci.yml) | Network diagnostics agent for DNS, routing and firewall faults with approval-gated changes and post-change verification.<br>**Result:** Fixes each injected fault; makes no change on a healthy network. |
+| [**memory-agent**](https://github.com/shravan2705/memory-agent)<br>[![CI](https://github.com/shravan2705/memory-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/memory-agent/actions/workflows/ci.yml) | Long-term agent memory on SQLite with relevance, recency and importance scoring, and versioned facts.<br>**Result:** Recalls the updated fact and keeps the previous value as history. |
+| [**build-ai-agents**](https://github.com/shravan2705/build-ai-agents)<br>[![CI](https://github.com/shravan2705/build-ai-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/build-ai-agents/actions/workflows/ci.yml) | Agent fundamentals without a framework: tool use, the agent loop, parallel tool calls, human approval.<br>**Result:** Four runnable lessons; the agent root-causes a checkout outage from logs and metrics. |
+| [**mcp-server-starter**](https://github.com/shravan2705/mcp-server-starter)<br>[![CI](https://github.com/shravan2705/mcp-server-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/mcp-server-starter/actions/workflows/ci.yml) | Model Context Protocol server in plain Python exposing DevOps tools, a resource and a prompt, with path-traversal protection.<br>**Result:** Verified against the official MCP SDK client. |
 
 <details>
 <summary><b>Sample output: build-ai-agents, mcp-server-starter, memory-agent, ai-network-troubleshooter</b></summary>
@@ -116,7 +165,7 @@ Verified: tcp_check is now open ✔
 [commander] <- Recovered: checkout within SLO since 14:32 (p95 405 ms, errors 0.4% at 14:40); ...
 
   agent      model calls tool calls chars read
-  commander            6          6      2,811
+  commander            6          6      2,882
   metrics              4         12     13,430
   logs                 3          3     70,122
 ```
@@ -159,13 +208,13 @@ Policy verdict (decided by rules, not by the model): BLOCK, 4 high and 1 medium 
 
 </details>
 
-### Retrieval, evaluation & safety
+### Retrieval, evaluation and safety
 
-| Project | What it demonstrates | Verified result | CI |
-|---|---|---|---|
-| [**rag-from-scratch**](https://github.com/shravan2705/rag-from-scratch) | Retrieval-augmented generation over runbooks: chunking, embeddings, retrieval, cited answers and refusal when unsupported | hit@1 62%, hit@3 94% across 18 evaluation questions | [![CI](https://github.com/shravan2705/rag-from-scratch/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/rag-from-scratch/actions/workflows/ci.yml) |
-| [**llm-eval-harness**](https://github.com/shravan2705/llm-eval-harness) | Evaluation harness for LLM apps: test cases, deterministic graders, LLM-as-judge, and a CI gate on regressions | Blocks a prompt change that leaks an internal discount code; the corrected prompt passes 14/14 | [![CI](https://github.com/shravan2705/llm-eval-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/llm-eval-harness/actions/workflows/ci.yml) |
-| [**llm-guardrails-gateway**](https://github.com/shravan2705/llm-guardrails-gateway) | Gateway in front of any LLM: injection detection (incl. base64 and RAG documents), PII redaction, prompt-leak canary, JSON repair, rate limits, audit log | Stops all 7 attack cases in its red-team suite and lets both benign questions through | [![CI](https://github.com/shravan2705/llm-guardrails-gateway/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/llm-guardrails-gateway/actions/workflows/ci.yml) |
+| Project | What it shows, and the result |
+|---|---|
+| [**rag-from-scratch**](https://github.com/shravan2705/rag-from-scratch)<br>[![CI](https://github.com/shravan2705/rag-from-scratch/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/rag-from-scratch/actions/workflows/ci.yml) | Retrieval-augmented generation over runbooks: chunking, embeddings, retrieval, cited answers and refusal when unsupported.<br>**Result:** hit@1 62%, hit@3 94% across 18 evaluation questions. |
+| [**llm-eval-harness**](https://github.com/shravan2705/llm-eval-harness)<br>[![CI](https://github.com/shravan2705/llm-eval-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/llm-eval-harness/actions/workflows/ci.yml) | Evaluation harness for LLM apps: test cases, deterministic graders, LLM-as-judge, and a CI gate on regressions.<br>**Result:** Blocks a prompt change that leaks an internal discount code; the corrected prompt passes 14/14. |
+| [**llm-guardrails-gateway**](https://github.com/shravan2705/llm-guardrails-gateway)<br>[![CI](https://github.com/shravan2705/llm-guardrails-gateway/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/llm-guardrails-gateway/actions/workflows/ci.yml) | Gateway in front of any LLM: injection detection (incl. base64 and RAG documents), PII redaction, prompt-leak canary, JSON repair, rate limits, audit log.<br>**Result:** Handles all 7 risky cases in its red-team run and lets both benign questions through. |
 
 <details>
 <summary><b>Sample output: rag-from-scratch, llm-eval-harness, llm-guardrails-gateway</b></summary>
@@ -212,13 +261,13 @@ PII in message
 
 </details>
 
-### LLMOps & MLOps
+### LLMOps and MLOps
 
-| Project | What it demonstrates | Verified result | CI |
-|---|---|---|---|
-| [**agent-trace-viewer**](https://github.com/shravan2705/agent-trace-viewer) | OpenTelemetry tracing for agents (GenAI semantic conventions, OTLP JSON), waterfall and HTML timeline, rules that find wasted time and tokens, before/after comparison | Tuning guided by the trace makes the agent 41% faster with 79% fewer input tokens, same outcome | [![CI](https://github.com/shravan2705/agent-trace-viewer/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/agent-trace-viewer/actions/workflows/ci.yml) |
-| [**llm-semantic-cache**](https://github.com/shravan2705/llm-semantic-cache) | Semantic cache for LLM calls with a guard against lookalike questions (numbers, on/off, plan, topic), namespaces, TTL, and a threshold benchmark on held-out data | 0 wrong answers in a 500-request replay with 30% fewer model calls than a strict threshold; similarity alone served 28 wrong answers | [![CI](https://github.com/shravan2705/llm-semantic-cache/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/llm-semantic-cache/actions/workflows/ci.yml) |
-| [**mlops-drift-pipeline**](https://github.com/shravan2705/mlops-drift-pipeline) | End-to-end MLOps loop: data vs concept drift (PSI), outcome monitoring, automated retraining, champion/challenger gate, model registry | After concept drift, retraining holds AUC at 0.73–0.75 vs 0.59–0.61 without it | [![CI](https://github.com/shravan2705/mlops-drift-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/mlops-drift-pipeline/actions/workflows/ci.yml) |
+| Project | What it shows, and the result |
+|---|---|
+| [**agent-trace-viewer**](https://github.com/shravan2705/agent-trace-viewer)<br>[![CI](https://github.com/shravan2705/agent-trace-viewer/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/agent-trace-viewer/actions/workflows/ci.yml) | OpenTelemetry tracing for agents (GenAI semantic conventions, OTLP JSON), waterfall and HTML timeline, rules that find wasted time and tokens, before/after comparison.<br>**Result:** Tuning guided by the trace makes the agent 41% faster with 79% fewer input tokens, same outcome. |
+| [**llm-semantic-cache**](https://github.com/shravan2705/llm-semantic-cache)<br>[![CI](https://github.com/shravan2705/llm-semantic-cache/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/llm-semantic-cache/actions/workflows/ci.yml) | Semantic cache for LLM calls with a guard against lookalike questions (numbers, on/off, plan, topic), namespaces, TTL, and a threshold benchmark on held-out data.<br>**Result:** 0 wrong answers in a 500-request replay with 30% fewer model calls than a strict threshold; similarity alone served 28 wrong answers. |
+| [**mlops-drift-pipeline**](https://github.com/shravan2705/mlops-drift-pipeline)<br>[![CI](https://github.com/shravan2705/mlops-drift-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/mlops-drift-pipeline/actions/workflows/ci.yml) | End-to-end MLOps loop: data vs concept drift (PSI), outcome monitoring, automated retraining, champion/challenger gate, model registry.<br>**Result:** After concept drift, retraining holds AUC at 0.73–0.75 vs 0.59–0.61 without it. |
 
 <details>
 <summary><b>Sample output: agent-trace-viewer, llm-semantic-cache, mlops-drift-pipeline</b></summary>
@@ -264,20 +313,17 @@ week  model  PSI charges  ...  AUC(prev wk)  action
 
 </details>
 
-Also: [agentic-projects](https://github.com/shravan2705/agentic-projects), patterns and reference implementations for building, deploying and scaling
-AI agents, and **LAZARUS** (Kiroween 2026), which translates COBOL to JavaScript and proves equivalence with differential property-based testing.
-
----
+Also: [agentic-projects](https://github.com/shravan2705/agentic-projects), patterns and reference implementations for building, deploying and
+scaling AI agents, and **LAZARUS** (Kiroween 2026), which translates COBOL to JavaScript and proves equivalence with
+differential property-based testing.
 
 ## Engineering approach
 
-The same principles run through every project:
-
-- **Verifiable:** each claim in a README comes from a real run, and tests in CI keep it true.
-- **Measured:** retrieval, answers and models are scored against fixed evaluation sets, not judged by eye.
-- **Least privilege:** agents get narrow tools; anything that changes state needs human approval.
-- **Defense in depth:** input checks, output checks and audit logs, because no single control is enough.
-- **No hidden magic:** no agent framework. The core of every agent is the same short loop:
+- **Controls live outside the model.** Permissions, policies and approvals are code, so they can be tested.
+- **Every claim has a run behind it.** Numbers in the READMEs come from real output.
+- **Changes need a person.** Agents investigate freely and act only with approval.
+- **Limits are written down.** Each security control says what it does not cover.
+- **No framework.** The core of every agent is one short loop:
 
 ```python
 while True:
@@ -294,8 +340,6 @@ while True:
                 results.append(error(call, e))                # errors go back to the model to fix
     messages.append({"role": "user", "content": results})
 ```
-
----
 
 ## Tech stack
 
@@ -330,16 +374,11 @@ while True:
 ![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-425CC7?style=flat-square&logo=opentelemetry&logoColor=white)
 ![Elastic](https://img.shields.io/badge/Elastic-005571?style=flat-square&logo=elasticsearch&logoColor=white)
 
----
-
 ## Collaboration
 
-All projects are MIT licensed. Issues and pull requests are welcome, from fixes to new scenarios, lessons
-and guardrails. I'm also glad to contribute to open-source work in AI agents, MCP, LLM evaluation and
-safety, MLOps, Kubernetes and cloud-native tooling. Reach me at
+Everything is MIT licensed, and issues and pull requests are welcome. I'm glad to contribute to open-source work in
+agentic AI security, MCP, LLM evaluation, Kubernetes and cloud-native tooling. Write to me at
 [shravandevopscloud@gmail.com](mailto:shravandevopscloud@gmail.com).
-
----
 
 ## Teaching
 
