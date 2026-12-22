@@ -23,6 +23,23 @@ production. I publish the experiments as small open-source projects you can run 
 | **Agentic AI security** | Guardrails, least-privilege tools, human approval, red-team tests, audit trails |
 | **LLMOps and MLOps** | Evaluation gates, agent tracing, drift monitoring, safe model promotion |
 
+### Start with these three
+
+- [**llm-guardrails-gateway**](https://github.com/shravan2705/llm-guardrails-gateway): attacks an LLM app, then puts a security gateway in front of it. 6 of 7 risky cases go wrong without it, 0 with it.
+- [**terraform-plan-reviewer**](https://github.com/shravan2705/terraform-plan-reviewer): reviews infrastructure changes before they ship. The AI explains the risk, but can't approve a blocked plan.
+- [**multi-agent-incident-team**](https://github.com/shravan2705/multi-agent-incident-team): a team of agents finds a bad deploy, and rolls it back only when a person says yes.
+
+### Measured, not claimed
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/results-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="assets/results-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
+  <img src="assets/results-light.svg" width="100%" alt="Risky cases that go wrong, of 7: 6 without the gateway, 0 with it. Wrong cached answers in 500 requests: 28 with a loose similarity match, 0 with the lookalike guard. Input tokens for the same task: 12,925 before tuning, 2,688 after. Model AUC in week 9 after drift: 0.59 never updated, 0.73 retrained.">
+</picture>
+
+Sources: [**llm-guardrails-gateway**](https://github.com/shravan2705/llm-guardrails-gateway) · [**llm-semantic-cache**](https://github.com/shravan2705/llm-semantic-cache) · [**agent-trace-viewer**](https://github.com/shravan2705/agent-trace-viewer) · [**mlops-drift-pipeline**](https://github.com/shravan2705/mlops-drift-pipeline)
+
 ## Research: agentic AI security
 
 **The question:** how do you give an AI agent real access without having to trust it?
@@ -59,6 +76,16 @@ There is a test for exactly that.
 Mapped to the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/).
 "Shown" means a working control with tests in the linked project, not that the risk is solved.
 
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/risks-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="assets/risks-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/risks-dark.svg">
+  <img src="assets/risks-light.svg" width="100%" alt="Status of the ten OWASP agentic risks in these projects. Shown: ASI01 Agent Goal Hijack, ASI02 Tool Misuse and Exploitation, ASI09 Human-Agent Trust Exploitation. Partly: ASI03 Identity and Privilege Abuse, ASI05 Unexpected Code Execution, ASI06 Memory and Context Poisoning, ASI08 Cascading Failures, ASI10 Rogue Agents. Open: ASI04 Agentic Supply Chain, ASI07 Insecure Inter-Agent Communication.">
+</picture>
+
+<details>
+<summary><b>The control, project and gap behind each status</b></summary>
+
 | Risk | Control I've tried | Project | Status |
 |---|---|---|---|
 | **ASI01** Agent Goal Hijack | Scan messages and retrieved documents, quarantine poisoned ones, catch leaks with a canary | [llm-guardrails-gateway](https://github.com/shravan2705/llm-guardrails-gateway) | Shown |
@@ -71,6 +98,8 @@ Mapped to the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/re
 | **ASI08** Cascading Failures | Step limits, budgets, escalation instead of blind retries | [multi-agent-incident-team](https://github.com/shravan2705/multi-agent-incident-team), [build-ai-agents](https://github.com/shravan2705/build-ai-agents) | Partly: single incidents only |
 | **ASI09** Human-Agent Trust Exploitation | Rules set the verdict; the model can only explain it | [terraform-plan-reviewer](https://github.com/shravan2705/terraform-plan-reviewer) | Shown |
 | **ASI10** Rogue Agents | Record every model and tool call for review | [agent-trace-viewer](https://github.com/shravan2705/agent-trace-viewer) | Partly: detection is after the fact |
+
+</details>
 
 **Next questions:** how agents should prove their identity to each other, how to verify an MCP server before
 trusting it, and how to spot a planted memory. If you work on any of these, I'd like to compare notes.
@@ -323,7 +352,10 @@ differential property-based testing.
 - **Every claim has a run behind it.** Numbers in the READMEs come from real output.
 - **Changes need a person.** Agents investigate freely and act only with approval.
 - **Limits are written down.** Each security control says what it does not cover.
-- **No framework.** The core of every agent is one short loop:
+- **No framework.** The core of every agent is one short loop.
+
+<details>
+<summary><b>See the agent loop</b></summary>
 
 ```python
 while True:
@@ -340,6 +372,8 @@ while True:
                 results.append(error(call, e))                # errors go back to the model to fix
     messages.append({"role": "user", "content": results})
 ```
+
+</details>
 
 ## Tech stack
 
