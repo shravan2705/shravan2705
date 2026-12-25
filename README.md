@@ -117,8 +117,8 @@ and every README has an animated diagram and real output. Add `--live` to run th
 </picture>
 
 ```bash
-git clone https://github.com/shravan2705/llm-guardrails-gateway && cd llm-guardrails-gateway
-python3 redteam.py     # the same attacks, with and without the gateway
+pip install llm-guardrails-gateway
+guardrails-gateway demo     # the same attacks, with and without the gateway
 ```
 
 ### Agentic systems
@@ -342,8 +342,8 @@ week  model  PSI charges  ...  AUC(prev wk)  action
 
 </details>
 
-Also: [agentic-projects](https://github.com/shravan2705/agentic-projects), patterns and reference implementations for building, deploying and
-scaling AI agents, and **LAZARUS** (Kiroween 2026), which translates COBOL to JavaScript and proves equivalence with
+Also: [agentic-projects](https://github.com/shravan2705/agentic-projects), a small learning skeleton of an agent's parts
+(tools, memory, planner, team), and **LAZARUS** (Kiroween 2026), which translates COBOL to JavaScript and proves equivalence with
 differential property-based testing.
 
 ## Engineering approach
