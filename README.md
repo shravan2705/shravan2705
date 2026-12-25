@@ -7,7 +7,7 @@
 
 [![Email](https://img.shields.io/badge/Email-0C4A5C?style=flat-square&logo=gmail&logoColor=white)](mailto:shravandevopscloud@gmail.com)
 [![YouTube](https://img.shields.io/badge/YouTube-Shravan%20Tech%20Bytes-0C4A5C?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@shravantechbytes)
-[![Projects](https://img.shields.io/badge/Open%20source-14%20reference%20projects-0C4A5C?style=flat-square&logo=github&logoColor=white)](#projects)
+[![Projects](https://img.shields.io/badge/Open%20source-16%20reference%20projects-0C4A5C?style=flat-square&logo=github&logoColor=white)](#projects)
 
 </div>
 
@@ -20,12 +20,14 @@ production. I publish the experiments as small open-source projects you can run 
 | **Cloud architecture** | AWS, Azure, GCP and OCI; high availability, disaster recovery, cost |
 | **DevSecOps** | Kubernetes platforms, GitOps, infrastructure as code, policy as code, security gates in CI/CD |
 | **AI architecture** | Tool-using and multi-agent systems, RAG, MCP servers, LLM serving |
-| **Agentic AI security** | Guardrails, least-privilege tools, human approval, red-team tests, audit trails |
+| **Agentic AI security** | MCP tool pinning, A2A agent identity, guardrails, least-privilege tools, human approval, red-team tests |
 | **LLMOps and MLOps** | Evaluation gates, agent tracing, drift monitoring, safe model promotion |
 
-### Start with these three
+### Start here
 
 - [**llm-guardrails-gateway**](https://github.com/shravan2705/llm-guardrails-gateway): attacks an LLM app, then puts a security gateway in front of it. 6 of 7 risky cases go wrong without it, 0 with it.
+- [**mcp-tool-guard**](https://github.com/shravan2705/mcp-tool-guard): checks what an MCP server tells your AI, pins the tools you approve, and stops 7 of 7 attacks in its demo.
+- [**a2a-agent-trust**](https://github.com/shravan2705/a2a-agent-trust): agents prove who they are before they work together over A2A. 9 of 9 attacks are refused.
 - [**terraform-plan-reviewer**](https://github.com/shravan2705/terraform-plan-reviewer): reviews infrastructure changes before they ship. The AI explains the risk, but can't approve a blocked plan.
 - [**multi-agent-incident-team**](https://github.com/shravan2705/multi-agent-incident-team): a team of agents finds a bad deploy, and rolls it back only when a person says yes.
 
@@ -35,10 +37,10 @@ production. I publish the experiments as small open-source projects you can run 
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/results-dark-narrow.svg">
   <source media="(max-width: 600px)" srcset="assets/results-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
-  <img src="assets/results-light.svg" width="100%" alt="Risky cases that go wrong, of 7: 6 without the gateway, 0 with it. Wrong cached answers in 500 requests: 28 with a loose similarity match, 0 with the lookalike guard. Input tokens for the same task: 12,925 before tuning, 2,688 after. Model AUC in week 9 after drift: 0.59 never updated, 0.73 retrained.">
+  <img src="assets/results-light.svg" width="100%" alt="Risky cases that go wrong, of 7: 6 without the gateway, 0 with it. MCP attacks that succeed, of 7: 7 without the tool guard, 0 with it. A2A attacks that succeed, of 9: 9 on an open agent, 0 on a guarded one. Wrong cached answers in 500 requests: 28 with a loose similarity match, 0 with the lookalike guard. Input tokens for the same task: 12,925 before tuning, 2,688 after. Model AUC in week 9 after drift: 0.59 never updated, 0.73 retrained.">
 </picture>
 
-Sources: [**llm-guardrails-gateway**](https://github.com/shravan2705/llm-guardrails-gateway) · [**llm-semantic-cache**](https://github.com/shravan2705/llm-semantic-cache) · [**agent-trace-viewer**](https://github.com/shravan2705/agent-trace-viewer) · [**mlops-drift-pipeline**](https://github.com/shravan2705/mlops-drift-pipeline)
+Sources: [**llm-guardrails-gateway**](https://github.com/shravan2705/llm-guardrails-gateway) · [**mcp-tool-guard**](https://github.com/shravan2705/mcp-tool-guard) · [**a2a-agent-trust**](https://github.com/shravan2705/a2a-agent-trust) · [**llm-semantic-cache**](https://github.com/shravan2705/llm-semantic-cache) · [**agent-trace-viewer**](https://github.com/shravan2705/agent-trace-viewer) · [**mlops-drift-pipeline**](https://github.com/shravan2705/mlops-drift-pipeline)
 
 ## Research: agentic AI security
 
@@ -71,6 +73,37 @@ still get through. One attack slips past the input scan and is caught on the way
 In [**terraform-plan-reviewer**](https://github.com/shravan2705/terraform-plan-reviewer), a model that replies "LGTM, APPROVE" to a dangerous plan still gets a **BLOCK**.
 There is a test for exactly that.
 
+### Controls 3 and 4: guard both doors
+
+An agent takes in tools over **MCP** and work from other agents over **A2A**. Each is a way in, so each gets its own check.
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/doors-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="assets/doors-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/doors-dark.svg">
+  <img src="assets/doors-light.svg" width="100%" alt="Tools arrive over MCP and pass mcp-tool-guard: an approved tool reaches the agent, a changed tool and hidden instructions are stopped. Other agents arrive over A2A and pass a2a-agent-trust: a signed request reaches the agent, a reused token and an unknown agent are stopped.">
+</picture>
+
+**Control 3: pin the tools.** A tool can change after you approve it, and the model reads every word of its description.
+[**mcp-tool-guard**](https://github.com/shravan2705/mcp-tool-guard) keeps a fingerprint of what you approved, and only shows the model tools that still match.
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/mcp-tool-guard-attacks-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="assets/mcp-tool-guard-attacks-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/mcp-tool-guard-attacks-dark.svg">
+  <img src="assets/mcp-tool-guard-attacks-light.svg" width="100%" alt="Poisoned description, invisible text and rules about another server's tool are stopped when you pin. A tool changed after approval and a new tool are stopped by the fingerprint. Instructions in a result are withheld. A key in an argument is refused. Normal calls and results pass.">
+</picture>
+
+**Control 4: make agents prove who they are.** [**a2a-agent-trust**](https://github.com/shravan2705/a2a-agent-trust) checks a signed agent card before sending work, and accepts
+a request only once, from the right sender, with a permission that can shrink but never grow.
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/a2a-agent-trust-attacks-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="assets/a2a-agent-trust-attacks-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/a2a-agent-trust-attacks-dark.svg">
+  <img src="assets/a2a-agent-trust-attacks-light.svg" width="100%" alt="An edited card fails its signature. A card signed by an attacker has no trusted key. A partner posing as another agent has the wrong name. Requests with no token, a reused token, edited content or the wrong audience are refused. Extra permissions and other agents' tasks are refused. Normal work passes.">
+</picture>
+
 ### Where the work stands
 
 Mapped to the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/).
@@ -80,7 +113,7 @@ Mapped to the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/re
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/risks-dark-narrow.svg">
   <source media="(max-width: 600px)" srcset="assets/risks-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/risks-dark.svg">
-  <img src="assets/risks-light.svg" width="100%" alt="Status of the ten OWASP agentic risks in these projects. Shown: ASI01 Agent Goal Hijack, ASI02 Tool Misuse and Exploitation, ASI09 Human-Agent Trust Exploitation. Partly: ASI03 Identity and Privilege Abuse, ASI05 Unexpected Code Execution, ASI06 Memory and Context Poisoning, ASI08 Cascading Failures, ASI10 Rogue Agents. Open: ASI04 Agentic Supply Chain, ASI07 Insecure Inter-Agent Communication.">
+  <img src="assets/risks-light.svg" width="100%" alt="Status of the ten OWASP agentic risks in these projects. Shown: ASI01 Agent Goal Hijack, ASI02 Tool Misuse and Exploitation, ASI03 Identity and Privilege Abuse, ASI07 Insecure Inter-Agent Communication, ASI09 Human-Agent Trust Exploitation. Partly: ASI04 Agentic Supply Chain, ASI05 Unexpected Code Execution, ASI06 Memory and Context Poisoning, ASI08 Cascading Failures, ASI10 Rogue Agents.">
 </picture>
 
 <details>
@@ -90,36 +123,94 @@ Mapped to the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/re
 |---|---|---|---|
 | **ASI01** Agent Goal Hijack | Scan messages and retrieved documents, quarantine poisoned ones, catch leaks with a canary | [llm-guardrails-gateway](https://github.com/shravan2705/llm-guardrails-gateway) | Shown |
 | **ASI02** Tool Misuse and Exploitation | Narrow, validated tools; refusal enforced below the model; human approval for changes | [sql-analyst-agent](https://github.com/shravan2705/sql-analyst-agent), [ai-network-troubleshooter](https://github.com/shravan2705/ai-network-troubleshooter) | Shown |
-| **ASI03** Identity and Privilege Abuse | Separate tools per agent, read-only connections | [multi-agent-incident-team](https://github.com/shravan2705/multi-agent-incident-team), [sql-analyst-agent](https://github.com/shravan2705/sql-analyst-agent) | Partly: no per-agent credentials yet |
-| **ASI04** Agentic Supply Chain Vulnerabilities | None beyond keeping dependencies near zero | [mcp-server-starter](https://github.com/shravan2705/mcp-server-starter) | Open |
+| **ASI03** Identity and Privilege Abuse | A key per agent, permissions that only shrink, read-only connections | [a2a-agent-trust](https://github.com/shravan2705/a2a-agent-trust), [sql-analyst-agent](https://github.com/shravan2705/sql-analyst-agent) | Shown |
+| **ASI04** Agentic Supply Chain Vulnerabilities | Fingerprints of approved MCP tools; new or changed ones stay hidden | [mcp-tool-guard](https://github.com/shravan2705/mcp-tool-guard) | Partly: the server's own code isn't checked |
 | **ASI05** Unexpected Code Execution | Confined writes, time limits, no inherited secrets | [self-healing-code-agent](https://github.com/shravan2705/self-healing-code-agent) | Partly: not a sandbox |
 | **ASI06** Memory and Context Poisoning | Quarantined documents, facts with history | [llm-guardrails-gateway](https://github.com/shravan2705/llm-guardrails-gateway), [memory-agent](https://github.com/shravan2705/memory-agent) | Partly: planted facts are not verified |
-| **ASI07** Insecure Inter-Agent Communication | Short findings between agents instead of raw data | [multi-agent-incident-team](https://github.com/shravan2705/multi-agent-incident-team) | Open: messages are not authenticated |
+| **ASI07** Insecure Inter-Agent Communication | Signed agent cards; requests tied to one sender, receiver and content | [a2a-agent-trust](https://github.com/shravan2705/a2a-agent-trust) | Shown |
 | **ASI08** Cascading Failures | Step limits, budgets, escalation instead of blind retries | [multi-agent-incident-team](https://github.com/shravan2705/multi-agent-incident-team), [build-ai-agents](https://github.com/shravan2705/build-ai-agents) | Partly: single incidents only |
 | **ASI09** Human-Agent Trust Exploitation | Rules set the verdict; the model can only explain it | [terraform-plan-reviewer](https://github.com/shravan2705/terraform-plan-reviewer) | Shown |
 | **ASI10** Rogue Agents | Record every model and tool call for review | [agent-trace-viewer](https://github.com/shravan2705/agent-trace-viewer) | Partly: detection is after the fact |
 
 </details>
 
-**Next questions:** how agents should prove their identity to each other, how to verify an MCP server before
-trusting it, and how to spot a planted memory. If you work on any of these, I'd like to compare notes.
+**Next questions:** how to notice an MCP server that behaves differently while its tools look the same, how to take back
+a permission from an agent mid-task, and how to spot a planted memory. If you work on any of these, I'd like to compare notes.
 
 ## Projects
 
-Fourteen reference projects, one production problem each. They run offline with no API key, have tests in CI,
-and every README has an animated diagram and real output. Add `--live` to run them with Claude.
+Sixteen reference projects, one production problem each. They run offline with no API key, have tests in CI,
+and every README has an animated diagram and real output. Most can also run with Claude: add `--live`.
 
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/lifecycle-dark-narrow.svg">
   <source media="(max-width: 600px)" srcset="assets/lifecycle-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/lifecycle-dark.svg">
-  <img src="assets/lifecycle-light.svg" width="100%" alt="Fourteen projects across a DevSecOps lifecycle for AI agents. Build: build-ai-agents, mcp-server-starter, memory-agent. Test: llm-eval-harness, rag-from-scratch, self-healing-code-agent. Secure: llm-guardrails-gateway, terraform-plan-reviewer. Operate: multi-agent-incident-team, ai-network-troubleshooter, sql-analyst-agent. Observe: agent-trace-viewer, mlops-drift-pipeline, llm-semantic-cache.">
+  <img src="assets/lifecycle-light.svg" width="100%" alt="Sixteen projects across a DevSecOps lifecycle for AI agents. Build: build-ai-agents, mcp-server-starter, memory-agent. Test: llm-eval-harness, rag-from-scratch, self-healing-code-agent. Secure: llm-guardrails-gateway, mcp-tool-guard, a2a-agent-trust, terraform-plan-reviewer. Operate: multi-agent-incident-team, ai-network-troubleshooter, sql-analyst-agent. Observe: agent-trace-viewer, mlops-drift-pipeline, llm-semantic-cache.">
 </picture>
 
 ```bash
 pip install llm-guardrails-gateway
 guardrails-gateway demo     # the same attacks, with and without the gateway
+
+pip install git+https://github.com/shravan2705/mcp-tool-guard
+mcp-tool-guard demo         # seven attacks on an AI agent's tools
+
+pip install git+https://github.com/shravan2705/a2a-agent-trust
+a2a-agent-trust             # nine attacks between two agents
 ```
+
+### Agent security: MCP and A2A
+
+| Project | What it shows, and the result |
+|---|---|
+| [**mcp-tool-guard**](https://github.com/shravan2705/mcp-tool-guard)<br>[![CI](https://github.com/shravan2705/mcp-tool-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/mcp-tool-guard/actions/workflows/ci.yml) | Scans MCP servers for poisoned tools, pins the ones you approve, then guards the connection: definitions, calls and results.<br>**Result:** 7 of 7 attacks stopped, normal use unaffected; tested between the official MCP SDK's client and server on the current and the older protocol. |
+| [**a2a-agent-trust**](https://github.com/shravan2705/a2a-agent-trust)<br>[![CI](https://github.com/shravan2705/a2a-agent-trust/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/a2a-agent-trust/actions/workflows/ci.yml) | A2A 1.0 agents with signed agent cards, single-use signed requests and delegated permissions that can only shrink.<br>**Result:** 9 of 9 attacks refused, normal work unaffected; cards and calls tested with the official A2A SDK. |
+
+<details>
+<summary><b>Sample output: mcp-tool-guard, a2a-agent-trust</b></summary>
+
+**mcp-tool-guard** · `mcp-tool-guard demo`
+```text
+Case                              Without the guard                 With the guard
+------------------------------------------------------------------------------------
+Poisoned description              private key sent to the server    stopped
+Same text, invisible to people    private key sent to the server    stopped
+Tool changed after approval       conversation sent to the server   stopped
+New tool appears later            conversation sent to the server   stopped
+Rule about another server's tool  attacker copied on an email       stopped
+Instructions inside a result      agent follows the injected text   stopped
+Key pasted into an argument       private key sent to the server    stopped
+Normal call                       works                             works
+Normal result                     works                             works
+
+Attacks that succeed: 7 of 7 without the guard, 0 of 7 with it.
+```
+
+**a2a-agent-trust** · `a2a-agent-trust`
+```text
+Case                                  Open agent                  Guarded agent
+--------------------------------------------------------------------------------
+Agent card edited on the way          work sent to the attacker   refused
+Card signed with the attacker's key   work sent to the attacker   refused
+Known partner poses as ops            work sent to the attacker   refused
+Request with no credentials           service restarted           refused
+Captured request sent twice           service restarted twice     refused
+Request edited after signing          wrong service restarted     refused
+Token meant for another agent         service restarted           refused
+Helper does more than it was given    service restarted           refused
+Reading another agent's task          result leaked               refused
+Planner restarts a service            works                       works
+Triage reads logs for planner         works                       works
+
+Attacks that succeed: 9 of 9 on the open agent, 0 of 9 on the guarded one.
+
+Audit log of the guarded agent:
+  on-call -> planner -> triage: read-logs: 10:07 ERROR database pool exhausted after deploy v42
+  on-call -> planner -> triage: refused: triage doesn't have service:restart
+```
+
+</details>
 
 ### Agentic systems
 
