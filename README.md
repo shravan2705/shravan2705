@@ -6,7 +6,6 @@
 <div align="center">
 
 [![Email](https://img.shields.io/badge/Email-0C4A5C?style=flat-square&logo=gmail&logoColor=white)](mailto:shravandevopscloud@gmail.com)
-[![YouTube](https://img.shields.io/badge/YouTube-Shravan%20Tech%20Bytes-0C4A5C?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@shravantechbytes)
 [![Projects](https://img.shields.io/badge/Open%20source-18%20projects-0C4A5C?style=flat-square&logo=github&logoColor=white)](#projects)
 
 </div>
@@ -523,13 +522,3 @@ while True:
 Everything is MIT licensed, and issues and pull requests are welcome. I'm glad to contribute to open-source work in
 agentic AI security, MCP, LLM evaluation, Kubernetes and cloud-native tooling. Write to me at
 [shravandevopscloud@gmail.com](mailto:shravandevopscloud@gmail.com).
-
-## Teaching
-
-I run **[Shravan Tech Bytes](https://www.youtube.com/@shravantechbytes)** on YouTube: animated explainers and hands-on
-labs on AI, agents, cloud and DevOps, each tied to how the system is built and operated in production.
-
-Recent episodes: *Build Your First AI Agent* · *Why AI Runs on GPUs* · *RAG Explained* · *AI Agent Security* ·
-*MCP & A2A* · *Kubernetes Explained Visually* · *Docker: What a Container Really Is*
-
-Coming next: *AI Engineering with Hands-On Labs*, a 37-episode series in six seasons with a lab for every episode.
