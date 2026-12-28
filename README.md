@@ -153,7 +153,7 @@ and every README has an animated diagram and real output. Most can also run with
 pip install llm-guardrails-gateway
 guardrails-gateway demo     # the same attacks, with and without the gateway
 
-pip install git+https://github.com/shravan2705/mcp-pin-guard
+pip install mcp-pin-guard
 mcp-pin-guard demo          # seven attacks on an AI agent's tools
 
 pip install git+https://github.com/shravan2705/a2a-agent-trust
