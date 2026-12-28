@@ -26,7 +26,7 @@ production. I publish the experiments as small open-source projects you can run 
 ### Start here
 
 - [**llm-guardrails-gateway**](https://github.com/shravan2705/llm-guardrails-gateway): attacks an LLM app, then puts a security gateway in front of it. 6 of 7 risky cases go wrong without it, 0 with it.
-- [**mcp-tool-guard**](https://github.com/shravan2705/mcp-tool-guard): checks what an MCP server tells your AI, pins the tools you approve, and stops 7 of 7 attacks in its demo.
+- [**mcp-pin-guard**](https://github.com/shravan2705/mcp-pin-guard): checks what an MCP server tells your AI, pins the tools you approve, and stops 7 of 7 attacks in its demo.
 - [**a2a-agent-trust**](https://github.com/shravan2705/a2a-agent-trust): agents prove who they are before they work together over A2A. 9 of 9 attacks are refused.
 - [**terraform-plan-reviewer**](https://github.com/shravan2705/terraform-plan-reviewer): reviews infrastructure changes before they ship. The AI explains the risk, but can't approve a blocked plan.
 - [**multi-agent-incident-team**](https://github.com/shravan2705/multi-agent-incident-team): a team of agents finds a bad deploy, and rolls it back only when a person says yes.
@@ -40,7 +40,7 @@ production. I publish the experiments as small open-source projects you can run 
   <img src="assets/results-light.svg" width="100%" alt="Risky cases that go wrong, of 7: 6 without the gateway, 0 with it. MCP attacks that succeed, of 7: 7 without the tool guard, 0 with it. A2A attacks that succeed, of 9: 9 on an open agent, 0 on a guarded one. Wrong cached answers in 500 requests: 28 with a loose similarity match, 0 with the lookalike guard. Input tokens for the same task: 12,925 before tuning, 2,688 after. Model AUC in week 9 after drift: 0.59 never updated, 0.73 retrained.">
 </picture>
 
-Sources: [**llm-guardrails-gateway**](https://github.com/shravan2705/llm-guardrails-gateway) · [**mcp-tool-guard**](https://github.com/shravan2705/mcp-tool-guard) · [**a2a-agent-trust**](https://github.com/shravan2705/a2a-agent-trust) · [**llm-semantic-cache**](https://github.com/shravan2705/llm-semantic-cache) · [**agent-trace-viewer**](https://github.com/shravan2705/agent-trace-viewer) · [**mlops-drift-pipeline**](https://github.com/shravan2705/mlops-drift-pipeline)
+Sources: [**llm-guardrails-gateway**](https://github.com/shravan2705/llm-guardrails-gateway) · [**mcp-pin-guard**](https://github.com/shravan2705/mcp-pin-guard) · [**a2a-agent-trust**](https://github.com/shravan2705/a2a-agent-trust) · [**llm-semantic-cache**](https://github.com/shravan2705/llm-semantic-cache) · [**agent-trace-viewer**](https://github.com/shravan2705/agent-trace-viewer) · [**mlops-drift-pipeline**](https://github.com/shravan2705/mlops-drift-pipeline)
 
 ## Research: agentic AI security
 
@@ -81,17 +81,17 @@ An agent takes in tools over **MCP** and work from other agents over **A2A**. Ea
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/doors-dark-narrow.svg">
   <source media="(max-width: 600px)" srcset="assets/doors-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/doors-dark.svg">
-  <img src="assets/doors-light.svg" width="100%" alt="Tools arrive over MCP and pass mcp-tool-guard: an approved tool reaches the agent, a changed tool and hidden instructions are stopped. Other agents arrive over A2A and pass a2a-agent-trust: a signed request reaches the agent, a reused token and an unknown agent are stopped.">
+  <img src="assets/doors-light.svg" width="100%" alt="Tools arrive over MCP and pass mcp-pin-guard: an approved tool reaches the agent, a changed tool and hidden instructions are stopped. Other agents arrive over A2A and pass a2a-agent-trust: a signed request reaches the agent, a reused token and an unknown agent are stopped.">
 </picture>
 
 **Control 3: pin the tools.** A tool can change after you approve it, and the model reads every word of its description.
-[**mcp-tool-guard**](https://github.com/shravan2705/mcp-tool-guard) keeps a fingerprint of what you approved, and only shows the model tools that still match.
+[**mcp-pin-guard**](https://github.com/shravan2705/mcp-pin-guard) keeps a fingerprint of what you approved, and only shows the model tools that still match.
 
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/mcp-tool-guard-attacks-dark-narrow.svg">
-  <source media="(max-width: 600px)" srcset="assets/mcp-tool-guard-attacks-light-narrow.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/mcp-tool-guard-attacks-dark.svg">
-  <img src="assets/mcp-tool-guard-attacks-light.svg" width="100%" alt="Poisoned description, invisible text and rules about another server's tool are stopped when you pin. A tool changed after approval and a new tool are stopped by the fingerprint. Instructions in a result are withheld. A key in an argument is refused. Normal calls and results pass.">
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/mcp-pin-guard-attacks-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="assets/mcp-pin-guard-attacks-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/mcp-pin-guard-attacks-dark.svg">
+  <img src="assets/mcp-pin-guard-attacks-light.svg" width="100%" alt="Poisoned description, invisible text and rules about another server's tool are stopped when you pin. A tool changed after approval and a new tool are stopped by the fingerprint. Instructions in a result are withheld. A key in an argument is refused. Normal calls and results pass.">
 </picture>
 
 **Control 4: make agents prove who they are.** [**a2a-agent-trust**](https://github.com/shravan2705/a2a-agent-trust) checks a signed agent card before sending work, and accepts
@@ -124,7 +124,7 @@ Mapped to the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/re
 | **ASI01** Agent Goal Hijack | Scan messages and retrieved documents, quarantine poisoned ones, catch leaks with a canary | [llm-guardrails-gateway](https://github.com/shravan2705/llm-guardrails-gateway) | Shown |
 | **ASI02** Tool Misuse and Exploitation | Narrow, validated tools; refusal enforced below the model; human approval for changes | [sql-analyst-agent](https://github.com/shravan2705/sql-analyst-agent), [ai-network-troubleshooter](https://github.com/shravan2705/ai-network-troubleshooter) | Shown |
 | **ASI03** Identity and Privilege Abuse | A key per agent, permissions that only shrink, read-only connections | [a2a-agent-trust](https://github.com/shravan2705/a2a-agent-trust), [sql-analyst-agent](https://github.com/shravan2705/sql-analyst-agent) | Shown |
-| **ASI04** Agentic Supply Chain Vulnerabilities | Fingerprints of approved MCP tools; new or changed ones stay hidden | [mcp-tool-guard](https://github.com/shravan2705/mcp-tool-guard) | Partly: the server's own code isn't checked |
+| **ASI04** Agentic Supply Chain Vulnerabilities | Fingerprints of approved MCP tools; new or changed ones stay hidden | [mcp-pin-guard](https://github.com/shravan2705/mcp-pin-guard) | Partly: the server's own code isn't checked |
 | **ASI05** Unexpected Code Execution | Confined writes, time limits, no inherited secrets | [self-healing-code-agent](https://github.com/shravan2705/self-healing-code-agent) | Partly: not a sandbox |
 | **ASI06** Memory and Context Poisoning | Quarantined documents, facts with history | [llm-guardrails-gateway](https://github.com/shravan2705/llm-guardrails-gateway), [memory-agent](https://github.com/shravan2705/memory-agent) | Partly: planted facts are not verified |
 | **ASI07** Insecure Inter-Agent Communication | Signed agent cards; requests tied to one sender, receiver and content | [a2a-agent-trust](https://github.com/shravan2705/a2a-agent-trust) | Shown |
@@ -146,15 +146,15 @@ and every README has an animated diagram and real output. Most can also run with
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/lifecycle-dark-narrow.svg">
   <source media="(max-width: 600px)" srcset="assets/lifecycle-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/lifecycle-dark.svg">
-  <img src="assets/lifecycle-light.svg" width="100%" alt="Sixteen projects across a DevSecOps lifecycle for AI agents. Build: build-ai-agents, mcp-server-starter, memory-agent. Test: llm-eval-harness, rag-from-scratch, self-healing-code-agent. Secure: llm-guardrails-gateway, mcp-tool-guard, a2a-agent-trust, terraform-plan-reviewer. Operate: multi-agent-incident-team, ai-network-troubleshooter, sql-analyst-agent. Observe: agent-trace-viewer, mlops-drift-pipeline, llm-semantic-cache.">
+  <img src="assets/lifecycle-light.svg" width="100%" alt="Sixteen projects across a DevSecOps lifecycle for AI agents. Build: build-ai-agents, mcp-server-starter, memory-agent. Test: llm-eval-harness, rag-from-scratch, self-healing-code-agent. Secure: llm-guardrails-gateway, mcp-pin-guard, a2a-agent-trust, terraform-plan-reviewer. Operate: multi-agent-incident-team, ai-network-troubleshooter, sql-analyst-agent. Observe: agent-trace-viewer, mlops-drift-pipeline, llm-semantic-cache.">
 </picture>
 
 ```bash
 pip install llm-guardrails-gateway
 guardrails-gateway demo     # the same attacks, with and without the gateway
 
-pip install git+https://github.com/shravan2705/mcp-tool-guard
-mcp-tool-guard demo         # seven attacks on an AI agent's tools
+pip install git+https://github.com/shravan2705/mcp-pin-guard
+mcp-pin-guard demo          # seven attacks on an AI agent's tools
 
 pip install git+https://github.com/shravan2705/a2a-agent-trust
 a2a-agent-trust             # nine attacks between two agents
@@ -164,13 +164,13 @@ a2a-agent-trust             # nine attacks between two agents
 
 | Project | What it shows, and the result |
 |---|---|
-| [**mcp-tool-guard**](https://github.com/shravan2705/mcp-tool-guard)<br>[![CI](https://github.com/shravan2705/mcp-tool-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/mcp-tool-guard/actions/workflows/ci.yml) | Scans MCP servers for poisoned tools, pins the ones you approve, then guards the connection: definitions, calls and results.<br>**Result:** 7 of 7 attacks stopped, normal use unaffected; tested between the official MCP SDK's client and server on the current and the older protocol. |
+| [**mcp-pin-guard**](https://github.com/shravan2705/mcp-pin-guard)<br>[![CI](https://github.com/shravan2705/mcp-pin-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/mcp-pin-guard/actions/workflows/ci.yml) | Scans MCP servers for poisoned tools, pins the ones you approve, then guards the connection: definitions, calls and results.<br>**Result:** 7 of 7 attacks stopped, normal use unaffected; tested between the official MCP SDK's client and server on the current and the older protocol. |
 | [**a2a-agent-trust**](https://github.com/shravan2705/a2a-agent-trust)<br>[![CI](https://github.com/shravan2705/a2a-agent-trust/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/a2a-agent-trust/actions/workflows/ci.yml) | A2A 1.0 agents with signed agent cards, single-use signed requests and delegated permissions that can only shrink.<br>**Result:** 9 of 9 attacks refused, normal work unaffected; cards and calls tested with the official A2A SDK. |
 
 <details>
-<summary><b>Sample output: mcp-tool-guard, a2a-agent-trust</b></summary>
+<summary><b>Sample output: mcp-pin-guard, a2a-agent-trust</b></summary>
 
-**mcp-tool-guard** · `mcp-tool-guard demo`
+**mcp-pin-guard** · `mcp-pin-guard demo`
 ```text
 Case                              Without the guard                 With the guard
 ------------------------------------------------------------------------------------
