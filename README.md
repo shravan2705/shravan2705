@@ -7,13 +7,21 @@
 
 [![Email](https://img.shields.io/badge/Email-0C4A5C?style=flat-square&logo=gmail&logoColor=white)](mailto:shravandevopscloud@gmail.com)
 [![YouTube](https://img.shields.io/badge/YouTube-Shravan%20Tech%20Bytes-0C4A5C?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@shravantechbytes)
-[![Projects](https://img.shields.io/badge/Open%20source-16%20reference%20projects-0C4A5C?style=flat-square&logo=github&logoColor=white)](#projects)
+[![Projects](https://img.shields.io/badge/Open%20source-17%20projects-0C4A5C?style=flat-square&logo=github&logoColor=white)](#projects)
 
 </div>
 
 I design cloud platforms, build security into how they ship, and architect the AI systems that run on them.
 My research is in **agentic AI security**: what has to be true around an agent before it can safely touch
 production. I publish the experiments as small open-source projects you can run and check.
+
+### Can you fool an AI agent?
+
+[![Fool the agent, a browser game: a hidden comment in a resume tricks a hiring assistant. The first fix fails, the second one holds.](https://raw.githubusercontent.com/shravan2705/fool-the-agent/main/docs/play.gif)](https://shravan2705.github.io/fool-the-agent/)
+
+[**Play it in your browser**](https://shravan2705.github.io/fool-the-agent/). Ten short rooms: trick the agent, then find the fix that stops you. No install or sign-up. [Source and records](https://github.com/shravan2705/fool-the-agent).
+
+### What I work on
 
 | Area | What I work on |
 |---|---|
