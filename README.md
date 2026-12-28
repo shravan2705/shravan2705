@@ -7,7 +7,7 @@
 
 [![Email](https://img.shields.io/badge/Email-0C4A5C?style=flat-square&logo=gmail&logoColor=white)](mailto:shravandevopscloud@gmail.com)
 [![YouTube](https://img.shields.io/badge/YouTube-Shravan%20Tech%20Bytes-0C4A5C?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@shravantechbytes)
-[![Projects](https://img.shields.io/badge/Open%20source-17%20projects-0C4A5C?style=flat-square&logo=github&logoColor=white)](#projects)
+[![Projects](https://img.shields.io/badge/Open%20source-18%20projects-0C4A5C?style=flat-square&logo=github&logoColor=white)](#projects)
 
 </div>
 
@@ -20,6 +20,17 @@ production. I publish the experiments as small open-source projects you can run 
 [![Fool the agent, a browser game: a hidden comment in a resume tricks a hiring assistant. The first fix fails, the second one holds.](https://raw.githubusercontent.com/shravan2705/fool-the-agent/main/docs/play.gif)](https://shravan2705.github.io/fool-the-agent/)
 
 [**Play it in your browser**](https://shravan2705.github.io/fool-the-agent/). Ten short rooms: trick the agent, then find the fix that stops you. No install or sign-up. [Source and records](https://github.com/shravan2705/fool-the-agent).
+
+### Diagrams that move, made from text
+
+<a href="https://shravan2705.github.io/readme-in-motion/"><picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shravan2705/readme-in-motion/main/examples/readme-steps-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/shravan2705/readme-in-motion/main/examples/readme-steps-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shravan2705/readme-in-motion/main/examples/readme-steps-dark.svg">
+  <img src="https://raw.githubusercontent.com/shravan2705/readme-in-motion/main/examples/readme-steps.svg" alt="Type arrows, or paste Mermaid, into readme-in-motion. It makes diagram.svg, which moves in your README.">
+</picture></a>
+
+[**Make one in your browser**](https://shravan2705.github.io/readme-in-motion/). Type arrows and get an animated diagram for your own README. [Source and examples](https://github.com/shravan2705/readme-in-motion).
 
 ### What I work on
 
